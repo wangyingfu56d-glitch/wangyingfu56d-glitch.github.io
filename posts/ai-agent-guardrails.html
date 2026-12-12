@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Diff and Secret Checks for Coding Assistants | Yingfu Wang</title>
+  <meta name="description" content="How I use two small Python scripts to keep AI-assisted code edits small and catch leaked keys or local paths.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-title" href="../index.html">Yingfu Wang</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#writing">Notes</a>
+        <a href="../index.html#contact">Contact</a>
+        <span class="lang-switch" aria-label="Language">
+          <span class="lang-current" aria-current="page">EN</span> / <a href="../zh/posts/ai-agent-guardrails.html" lang="zh-CN">中文</a> / <a href="../ja/posts/ai-agent-guardrails.html" lang="ja">日本語</a>
+        </span>
+      </nav>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; Back to home</a>
+
+      <article>
+        <h1>Simple Diff and Secret Checks for Coding Assistants</h1>
+        <p class="article-date">2026-12-12</p>
+
+        <p>
+          I use AI coding assistants a lot when I write data scripts and small tools. They save plenty of time, but if I leave them running in a shared folder for too long, two annoying things tend to happen. Sometimes they modify far more files than intended at once, and other times a local folder path or API key slips into a commit.
+        </p>
+
+        <p>
+          Writing rules inside a prompt helps for a bit, yet models easily forget them once a chat gets long. So instead of trusting my memory or reading huge diffs by hand, I wrote two small Python scripts and run them in the terminal before I commit or share anything.
+        </p>
+
+        <figure class="diagram-fig">
+          <div class="diagram-frame">
+            <img src="../assets/guardrails-flow.svg" alt="Workflow diagram: Edit to Diff Guard (at most 3 files, 300 lines) to Secret Gate (--staged or --outbound) to Safe Share">
+          </div>
+          <figcaption>Two terminal checks between editing and sharing: scope size first, then secret and path scan.</figcaption>
+        </figure>
+
+        <h2>1. Keeping each change small</h2>
+        <p>
+          Big patches are a pain to check, so I try to keep each step under 3 code files and 300 changed lines. Whenever a change grows bigger than that, I break it into smaller pieces first.
+        </p>
+
+        <p>
+          The catch is that running plain <code>git diff --stat</code> mixes everything in the folder together, including work from another terminal or untracked files. That is why I use <code>agent_diff_guard.py</code>, which lets me check only the files for my current task:
+        </p>
+
+        <pre><code>python scripts/agent_diff_guard.py --files a.py test_a.py --handoff</code></pre>
+
+        <p>
+          It works on uncommitted edits (<code>worktree</code>), staged files (<code>staged</code>), or two commits (<code>range</code>), and it also counts untracked files if I list them in <code>--files</code>. When a change goes past <code>--max-files</code> (3 by default) or <code>--max-lines</code> (300 by default), it prints a <code>BLAST_RADIUS_WARNING</code>. By default it still exits with 0 so I can read the summary, or I can add <code>--strict</code> to make it exit 1 and stop the step.
+        </p>
+
+        <p>
+          When I pass <code>--handoff</code>, it also pulls the exact changed line ranges from <code>git diff -U0</code> (like <code>-10,2 -&gt; +10,5</code>), and then warns me if any protected files like <code>.gitignore</code> or <code>.git/hooks/*</code> were touched.
+        </p>
+
+        <h2>2. Checking for leaked keys and local paths</h2>
+        <p>
+          My second script, <code>secret_redaction_guard.py</code>, looks for accidental leaks without ever printing the secret itself. Out of the box it checks 11 patterns, including common API keys (OpenAI, Anthropic, Hugging Face, GitHub, Google, Slack, and AWS), private key headers, <code>Bearer</code> tokens, plaintext secret assignments in environment files, and hardcoded passwords or keys.
+        </p>
+
+        <p>
+          Depending on whether I am saving work locally or sharing it outside, I run it in one of two ways:
+        </p>
+
+        <pre><code># Check staged files before a git commit
+python scripts/secret_redaction_guard.py --staged
+
+# Run a stricter check before sharing scripts or notes
+python scripts/secret_redaction_guard.py --path ./scripts --outbound</code></pre>
+
+        <p>
+          When I run <code>--staged</code>, it reads what is actually staged in Git (<code>git show :file</code>), blocks any <code>.env</code> file, and checks that <code>.gitignore</code>, git hooks, and the guard scripts themselves were not deleted or weakened. When I run <code>--path</code>, it walks through code, config, and Markdown files while skipping data folders, binary files, and anything over 2 MB. And if I only want to check a few specific files, I can pass them with <code>--files</code>.
+        </p>
+
+        <p>
+          Adding <code>--outbound</code> turns on two extra checks meant for public sharing, so it also catches my local home folder paths and personal webmail addresses.
+        </p>
+
+        <p>
+          To keep false alarms low, the script skips 32-, 40-, and 64-character hex hashes (like MD5 or SHA-256), placeholder values, <code>os.environ</code> lookups, and lines marked with <code># secret-lint: allow</code>. If it finds a real issue, it prints only the file name, line number, rule ID, and a masked preview (or tags like <code>[LOCAL_USER_PATH]</code>), and then exits with code 1.
+        </p>
+
+        <h2>Why I put rules in scripts instead of prompts</h2>
+        <p>
+          Both scripts only need Python's standard library and Git, so there is nothing extra to install. Moving these checks out of prompts and into simple terminal commands keeps things predictable, because I always get a clear yes or no before anything goes out.
+        </p>
+
+        <p>
+          These two small scripts are not published in a separate repository yet; I will add links here once they are tidied up.
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      &copy; 2026 Yingfu Wang, Kyoto University
+    </footer>
+  </div>
+</body>
+</html>
