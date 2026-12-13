@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Physics vs. Overfitting in Climate Extremes Emulation | Yingfu Wang</title>
-  <meta name="description" content="Notes from building a daily climate extremes emulator for ClimX, including what improved generalization across emission scenarios and what failed.">
+  <title>What Worked and Failed in ClimX | Yingfu Wang</title>
+  <meta name="description" content="Short notes from the ClimX climate benchmark: simple physics generalized well, while spatial memorization and heavy models failed.">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -26,43 +26,43 @@
       <a class="back-link" href="../index.html">&larr; Back to home</a>
 
       <article>
-        <h1>Physics vs. Overfitting in Climate Extremes Emulation</h1>
+        <h1>What Worked and Failed in ClimX</h1>
         <p class="article-date">2026-12-15</p>
 
         <p>
-          Over the past two weeks I spent some spare evenings working on the <a href="https://ipl-uv.github.io/ClimX/" target="_blank" rel="noopener noreferrer">ClimX</a> challenge, where the goal is to emulate daily climate fields from NorESM2-MM and reproduce 15 extreme climate indices on a held-out future pathway (<code>SSP2-4.5</code>). My entry did not reach the prize spots, finishing with a public leaderboard score of <code>0.10229</code>, yet testing each idea under strict leave-one-scenario-out validation taught me more about climate generalization than I expected.
+          Over the past two weeks I tried the <a href="https://ipl-uv.github.io/ClimX/" target="_blank" rel="noopener noreferrer">ClimX</a> climate challenge. The goal is to predict daily weather fields and 15 extreme indices for a future climate path (<code>SSP2-4.5</code>). My entry scored <code>0.10229</code> on the public leaderboard. It did not win a prize, but the tests taught me a lot about what generalizes.
         </p>
 
         <p>
-          The clean helper modules and verified result tables from these experiments are now packaged on GitHub at <a href="https://github.com/wangyingfu56d-glitch/climx-extremes-emulator" target="_blank" rel="noopener noreferrer">climx-extremes-emulator</a>.
+          I put the clean code and numbers on GitHub at <a href="https://github.com/wangyingfu56d-glitch/climx-extremes-emulator" target="_blank" rel="noopener noreferrer">climx-extremes-emulator</a>.
         </p>
 
-        <h2>1. Why simple scenario generalization beats spatial memorization</h2>
+        <h2>1. Simple physics beat spatial memory</h2>
         <p>
-          With only one ensemble member and three training scenarios (<code>ssp126</code>, <code>ssp370</code>, and <code>ssp585</code>), it is easy for a model with spatial weights to memorize where aerosol emissions used to sit in the historical run. In our tests, 2D spatial kernels, gradient-boosted trees, and 2D CNNs all improved on <code>ssp585</code>, then fell apart on <code>ssp370</code> because future aerosol hotspots shift heavily toward South and East Asia.
+          The dataset has only one model run and three training futures: <code>ssp126</code>, <code>ssp370</code>, and <code>ssp585</code>. So any model with location weights easily memorizes old pollution maps from Europe and North America. When we tested 2D kernels, trees, and 2D CNNs, they looked good on <code>ssp585</code>. Then they broke on <code>ssp370</code>, because future aerosols shift toward South and East Asia.
         </p>
 
         <p>
-          Switching to IPCC AR6 5-species greenhouse gas radiative forcing and multi-species aerosol trajectories with zero extra spatial weights turned out to be much cleaner. Across all 27,871 land cells in 3-fold cross-validation, monthly temperature skill rose from <code>0.213347</code> to <code>0.217153</code> (and to <code>0.218234</code> after adding a 3-box thermal impulse response), wiping out the cross-scenario mean bias on both <code>ssp126</code> and <code>ssp370</code> down to <code>+0.001 K</code>.
+          Next, we switched to standard IPCC AR6 greenhouse gas and aerosol physics without extra map weights. Across all 27,871 land cells, monthly temperature skill rose from <code>0.213347</code> to <code>0.217153</code>. Adding a 3-box heat delay pushed it to <code>0.218234</code>, and cut the global temperature bias on <code>ssp126</code> and <code>ssp370</code> down to <code>+0.001 K</code>.
         </p>
 
-        <h2>2. Separating warm, cold, and precipitation regimes</h2>
+        <h2>2. Splitting heat, cold, and rain</h2>
         <p>
-          A single global aerosol scalar still caused trouble in high latitudes, because tropical organic-matter cooling was leaking into polar-night winters and hurting frost-day counts (<code>FD</code>). Masking organic-matter forcing out of high latitudes cut the Arctic winter warm bias on <code>ssp585</code> from <code>+0.14 K</code> down to <code>+0.02 K</code>, and splitting warm extremes, cold extremes, and precipitation onto separate physical configurations gained <code>+0.001778</code> across all three folds on our 548-cell diagnostic strip.
+          Even one global aerosol number still caused trouble in the Arctic. Tropical organic aerosols leaked into dark Arctic winters and hurt frost-day counts (<code>FD</code>). So we masked organic aerosols out of high-latitude winters. That cut the Arctic winter bias on <code>ssp585</code> from <code>+0.14 K</code> to <code>+0.02 K</code>. Then we split warm, cold, and rain indices into separate physical setups, which added <code>+0.001778</code> across all three test folds on our 548-cell check strip.
         </p>
 
-        <h2>3. Keeping the negative results visible</h2>
+        <h2>3. Three ideas that failed</h2>
         <p>
-          Three plausible ideas failed under strict validation and are worth recording as guardrails for future work:
+          Three popular ideas failed when we tested them without data leaks:
         </p>
         <ul>
-          <li><strong>Unconstrained flow-matching diffusion:</strong> collapsed on <code>ssp126</code> (<code>-0.232794</code>), mainly because precipitation extremes drifted away from the forced mean state.</li>
-          <li><strong>End-to-end neural daily modulation:</strong> even with a differentiable PyTorch implementation of all 15 ETCCDI indices, inner cross-validation showed negative transfer on 15 out of 15 splits, so the zero-initialization fallback rightly reverted it.</li>
-          <li><strong>Empirical Bayes shrinkage across grid cells:</strong> smoothed out real local frost-day shifts and ended nearly flat (<code>+0.000074</code>, well inside bootstrap noise).</li>
+          <li><strong>Diffusion generation:</strong> dropped to <code>-0.232794</code> on <code>ssp126</code>, because rain extremes drifted off the mean trend.</li>
+          <li><strong>Neural daily tuning:</strong> even with smooth PyTorch code for all 15 indices, every single inner test fold (15 out of 15) got worse.</li>
+          <li><strong>Grid smoothing (Empirical Bayes):</strong> reduced rain noise a little, but washed out real frost-day shifts and ended near zero (<code>+0.000074</code>).</li>
         </ul>
 
         <p>
-          My submitted <code>R2-t08</code> daily analog baseline reached <code>0.145830</code> in full-land 3-fold validation and <code>0.10229</code> on <code>SSP2-4.5</code>. Once the top teams release their code after the deadline, I plan to read through how they handled marginal threshold cells and day-to-day variability.
+          In the end, my <code>R2-t08</code> baseline reached <code>0.145830</code> in 3-fold validation and <code>0.10229</code> on <code>SSP2-4.5</code>. Once the top teams share their code after the deadline, I plan to study how they handled rare extreme cells and daily swings.
         </p>
       </article>
     </main>

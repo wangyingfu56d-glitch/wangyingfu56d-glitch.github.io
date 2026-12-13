@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>極端気候指数のエミュレーションで見た物理制約と過学習 | 王 英夫</title>
-  <meta name="description" content="ClimX ベンチマークでの実験記録。シナリオ間の汎化に効いた物理的強制力と、厳密な交差検証で退けたアプローチの整理。">
+  <title>ClimX 気候実験メモ：効いた工夫とうまくいかなかった手法 | 王 英夫</title>
+  <meta name="description" content="ClimX ベンチマークの実験まとめ。単純な物理のほうがシナリオ間で安定し、複雑な空間モデルや拡散モデルは検証で落ちました。">
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -26,43 +26,43 @@
       <a class="back-link" href="../index.html">&larr; ホームへ戻る</a>
 
       <article>
-        <h1>極端気候指数のエミュレーションで見た物理制約と過学習</h1>
+        <h1>ClimX 気候実験メモ：効いた工夫とうまくいかなかった手法</h1>
         <p class="article-date">2026-12-15</p>
 
         <p>
-          ここ2週間ほど、時間を見つけて <a href="https://ipl-uv.github.io/ClimX/" target="_blank" rel="noopener noreferrer">ClimX</a> のベンチマークに取り組んでいました。NorESM2-MM の日別気象場を再現し、未知の将来シナリオ（<code>SSP2-4.5</code>）で15種類の極端気候指数を評価する課題です。結果としては上位入賞には届かず公開スコア <code>0.10229</code> で終えましたが、シナリオを1つずつ抜く交差検証でかなり多くの示唆が得られました。
+          ここ2週間ほど、<a href="https://ipl-uv.github.io/ClimX/" target="_blank" rel="noopener noreferrer">ClimX</a> という気候の実験タスクに取り組みました。将来のシナリオ（<code>SSP2-4.5</code>）で毎日の天気を再現し、15個の極端指数を当てる課題です。公開スコアは <code>0.10229</code> で入賞には届きませんでしたが、シナリオごとに検証してみると何が効くのかがよく見えました。
         </p>
 
         <p>
-          整理したモジュールと実験のまとめは GitHub の <a href="https://github.com/wangyingfu56d-glitch/climx-extremes-emulator" target="_blank" rel="noopener noreferrer">climx-extremes-emulator</a> に置いています。
+          整理したコードと結果は GitHub の <a href="https://github.com/wangyingfu56d-glitch/climx-extremes-emulator" target="_blank" rel="noopener noreferrer">climx-extremes-emulator</a> に置いています。
         </p>
 
-        <h2>1. シナリオ間の汎化では空間暗記より単純な物理が効く</h2>
+        <h2>1. 場所の暗記より単純な物理が強かった</h2>
         <p>
-          学習データが単一アンサンブルと3つのシナリオ（<code>ssp126</code>、<code>ssp370</code>、<code>ssp585</code>）に限られているため、空間座標に依存するモデルは過去期間の欧米のエアロゾル排出源をそのまま覚えてしまいがちです。実際に 2D 空間カーネルや勾配ブースティング木、2D CNN は <code>ssp585</code> ではスコアが伸びても、南アジアや東アジアへ排出中心が移る <code>ssp370</code> では一斉に崩れました。
+          学習データは1組だけで、シナリオも <code>ssp126</code>・<code>ssp370</code>・<code>ssp585</code> の3つしかありません。そのため地図の重みを持つモデルは、昔の欧米の排出場所を丸暗記しがちです。実際に 2D カーネルや決定木、2D CNN は <code>ssp585</code> で伸びても、排出が南アジアや東アジアへ移る <code>ssp370</code> では全部スコアが落ちました。
         </p>
 
         <p>
-          一方で、空間パラメータを増やさずに IPCC AR6 の5種温室効果ガス放射強制力と複数種エアロゾル系列へ置き換えたところ、全陸域 27,871 格子点の月平均気温スコアは <code>0.213347</code> から <code>0.217153</code> へ上がり、3ボックス熱応答を加えると <code>0.218234</code> まで伸びました。<code>ssp126</code> と <code>ssp370</code> の全球平均バイアスも <code>+0.001 K</code> まで抑えられています。
+          そこで地図の重みを増やさず、IPCC AR6 の5種類の温室効果ガスと各種エアロゾルの式に変えました。全陸域 27,871 点で月平均気温のスコアは <code>0.213347</code> から <code>0.217153</code> に上がりました。さらに3段階の熱の遅れを入れると <code>0.218234</code> まで伸び、<code>ssp126</code> と <code>ssp370</code> の平均バイアスも <code>+0.001 K</code> まで減りました。
         </p>
 
-        <h2>2. 高温・低温・降水を分けて扱う</h2>
+        <h2>2. 暑さ・寒さ・雨を分けて扱う</h2>
         <p>
-          全球一律のスカラーでエアロゾルを入れると、中低緯度の有機エアロゾルの冷却が極夜の北極冬にも効いてしまい、冬日日数（<code>FD</code>）の再現性を落としました。高緯度の冬季から有機エアロゾル項を外すと <code>ssp585</code> 北極冬の高温バイアスは <code>+0.14 K</code> から <code>+0.02 K</code> へ下がり、さらに高温指数・低温指数・降水指数で物理設定を分けたところ、548格子点の検証帯で3分割すべてプラス（<code>+0.001778</code>）になりました。
+          地球全体で1つのエアロゾル値を使うだけでも、北極の冬には悪影響が出ました。中低緯度の冷却が極夜の北極にも効いてしまい、冬日日数（<code>FD</code>）が崩れたためです。高緯度の冬から有機エアロゾルを外すと、<code>ssp585</code> 北極冬のバイアスは <code>+0.14 K</code> から <code>+0.02 K</code> に下がりました。さらに暑さ・寒さ・雨の指数ごとに設定を分けると、548点のテスト帯で3分割すべてプラス（<code>+0.001778</code>）になりました。
         </p>
 
-        <h2>3. うまくいかなかった試みも残しておく</h2>
+        <h2>3. うまくいかなかった3つの案</h2>
         <p>
-          見込みがありそうで、厳密な検証では通らなかった手法も3つ記録しておきます。
+          良さそうに見えて、厳密なテストで落ちた手法も3つあります。
         </p>
         <ul>
-          <li><strong>制約なしのフローマッチング拡散モデル：</strong><code>ssp126</code> で <code>-0.232794</code> まで崩れ、特に降水極端値が強制応答の平均から大きく外れました。</li>
-          <li><strong>微分可能な極端指数による日別微調整：</strong>15指数をすべて PyTorch で微分可能にしても、15通りの内部交差検証すべてで負の転移となり、ゼロ初期化の安全策で元に戻りました。</li>
-          <li><strong>格子点間の経験ベイズ縮小：</strong>降水ノイズは少し減ったものの、実際の局所的な冬日数の変化まで均してしまい、全体では <code>+0.000074</code> と誤差の範囲にとどまりました。</li>
+          <li><strong>拡散モデルによる生成：</strong><code>ssp126</code> で <code>-0.232794</code> まで落ち、極端な雨が平均から外れました。</li>
+          <li><strong>ニューラルネットでの日別微調整：</strong>15指数を PyTorch で微分可能にしても、内部テスト 15 回すべてでスコアが下がりました。</li>
+          <li><strong>格子点間の平滑化：</strong>雨のノイズは少し減りましたが、地域の冬日数の違いも消えてしまい、合計はほぼゼロ（<code>+0.000074</code>）でした。</li>
         </ul>
 
         <p>
-          提出した <code>R2-t08</code> ベースラインは全陸域3分割検証で <code>0.145830</code>、<code>SSP2-4.5</code> 上で <code>0.10229</code> でした。締切後に上位チームがコードを公開したら、閾値付近の格子点や日別変動をどう扱ったのかを詳しく見てみるつもりです。
+          提出した <code>R2-t08</code> は全陸域の検証で <code>0.145830</code>、<code>SSP2-4.5</code> で <code>0.10229</code> でした。締切後に上位チームのコードが出たら、境界付近の格子点や日ごとの揺らぎをどう解いたのかを見てみます。
         </p>
       </article>
     </main>

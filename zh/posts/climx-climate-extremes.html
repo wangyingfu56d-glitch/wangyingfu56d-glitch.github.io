@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>气候极端指数仿真里的物理约束与过拟合教训 | 王英夫</title>
-  <meta name="description" content="参加 ClimX 气候极端指数仿真赛的实测记录：跨排放情景下什么做法真正稳定提分，哪些看似合理的方案在留一验证里失效。">
+  <title>ClimX 气候极端指数实验笔记：什么有效，什么翻车 | 王英夫</title>
+  <meta name="description" content="参加 ClimX 气候赛的实测总结：简单物理约束比复杂空间模型更稳，外加三个没跑通的方案。">
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -26,43 +26,43 @@
       <a class="back-link" href="../index.html">&larr; 返回主页</a>
 
       <article>
-        <h1>气候极端指数仿真里的物理约束与过拟合教训</h1>
+        <h1>ClimX 气候极端指数实验笔记：什么有效，什么翻车</h1>
         <p class="article-date">2026-12-15</p>
 
         <p>
-          这两周抽空跑了 <a href="https://ipl-uv.github.io/ClimX/" target="_blank" rel="noopener noreferrer">ClimX</a> 气候极端指数仿真赛，任务是根据温室气体和气溶胶强迫来模拟 NorESM2-MM 的逐日气象场，并在留出的 <code>SSP2-4.5</code> 情景上计算 15 项极端气候指数。我这版结果没能冲进领奖台，公榜停在 <code>0.10229</code>，但在严格的跨情景留一验证下把物理和过拟合边界测了一遍，收获比预想的还要扎实。
+          这两周我抽空做了 <a href="https://ipl-uv.github.io/ClimX/" target="_blank" rel="noopener noreferrer">ClimX</a> 气候比赛。赛题要用温室气体和气溶胶数据去算未来（<code>SSP2-4.5</code>）的逐日天气，再算出 15 个极端指标。我的成绩排在公榜 <code>0.10229</code>，没进前三，但把各种方法按情景拆开验了一遍，踩坑和收获都很清楚。
         </p>
 
         <p>
-          整理后的模块和各阶段实测汇总已经放在 GitHub 仓库 <a href="https://github.com/wangyingfu56d-glitch/climx-extremes-emulator" target="_blank" rel="noopener noreferrer">climx-extremes-emulator</a> 里。
+          整理好的代码和实测数据已经放在 GitHub 仓库 <a href="https://github.com/wangyingfu56d-glitch/climx-extremes-emulator" target="_blank" rel="noopener noreferrer">climx-extremes-emulator</a> 里。
         </p>
 
-        <h2>1. 跨情景泛化里，简单物理比空间记忆更稳</h2>
+        <h2>1. 简单物理比空间记忆更稳</h2>
         <p>
-          训练数据只有一个集合成员和三条情景（<code>ssp126</code>、<code>ssp370</code>、<code>ssp585</code>），带空间坐标权重的模型很容易背下历史时期欧美排放源的位置。实测里，2D 空间核、梯度提升树和 2D 卷积网络虽然在 <code>ssp585</code> 上涨了分，一到高气溶胶中心转移至南亚和东亚的 <code>ssp370</code> 就集体掉分。
+          训练集只有一组模拟和三条未来情景：<code>ssp126</code>、<code>ssp370</code> 和 <code>ssp585</code>。模型一旦带了地图坐标权重，就会死记历史上欧美排放源的位置。实测里，2D 核方法、树模型和 2D 卷积在 <code>ssp585</code> 上能涨分，但一到 <code>ssp370</code> 就全掉分了，因为未来高气溶胶区移到了南亚和东亚。
         </p>
 
         <p>
-          反过来，换上不增加空间自由度的 IPCC AR6 五种温室气体辐射强迫和多物种气溶胶特征后，全陆地 27,871 个格点上的三折月均温得分从 <code>0.213347</code> 稳步升到 <code>0.217153</code>，加上三箱热滞后响应后进一步到 <code>0.218234</code>，同时把 <code>ssp126</code> 和 <code>ssp370</code> 的全球均值偏差压到了 <code>+0.001 K</code>。
+          后来我们去掉多余的空间权重，直接用 IPCC AR6 的五种温室气体和多物种气溶胶公式。全陆地 27,871 个格点上，月均温得分从 <code>0.213347</code> 升到了 <code>0.217153</code>。再加上三箱热滞后，得分又涨到 <code>0.218234</code>，把 <code>ssp126</code> 和 <code>ssp370</code> 的全球均温偏差压到了 <code>+0.001 K</code>。
         </p>
 
-        <h2>2. 把暖端、冷端和降水拆开对待</h2>
+        <h2>2. 把高温、低温和降水拆开算</h2>
         <p>
-          即便是全球统一的标量气溶胶项，也会把中低纬有机碳气溶胶的冷却效应带进极夜里的北极冬季，拖累霜冻日数（<code>FD</code>）。把有机碳气溶胶从高纬极夜屏蔽掉之后，<code>ssp585</code> 北极冬季暖偏从 <code>+0.14 K</code> 降到 <code>+0.02 K</code>；再把暖指数、冷指数和降水指数分别走各自合适的物理配置，在 548 格点验证带上的三折得分还能再稳稳多出 <code>+0.001778</code>。
+          就算只用一个全球气溶胶数值，北极还是会受影响。因为中低纬的有机气溶胶降温会漏进极夜里的北极冬天，拖垮霜冻日数（<code>FD</code>）。我们把高纬冬季的有机气溶胶屏蔽掉，<code>ssp585</code> 北极冬天的暖偏差就从 <code>+0.14 K</code> 降到了 <code>+0.02 K</code>。接着把高温、低温和降水指标拆开各自配物理参数，在 548 格点测试带上三折全正，多拿了 <code>+0.001778</code>。
         </p>
 
-        <h2>3. 如实记下几条没跑通的路</h2>
+        <h2>3. 三个没跑通的做法</h2>
         <p>
-          有几条一开始看起来很诱人的路线，在严格无泄露交叉验证下都没有过关：
+          有三个听起来不错的主意，在严格无泄露测试里全失败了：
         </p>
         <ul>
-          <li><strong>无锚点流匹配扩散模型：</strong>在 <code>ssp126</code> 上掉到 <code>-0.232794</code>，降水极端指标明显偏离了强迫平均态。</li>
-          <li><strong>端到端可微极端指数神经网络微调：</strong>就算用 PyTorch 写出了 15 项指数的可微近似，15 组内折交叉验证依然全军覆没，最后靠零初始化自动退回原基准。</li>
-          <li><strong>跨格点经验贝叶斯收缩：</strong>虽然压低了一点降水噪声，但也把真实的局部霜冻日差异抹平了，总增益只有 <code>+0.000074</code>，和随机噪声拉不开差距。</li>
+          <li><strong>扩散模型直接生成：</strong>在 <code>ssp126</code> 上跌到 <code>-0.232794</code>，降水极端值明显跑偏。</li>
+          <li><strong>神经网络微调逐日天气：</strong>哪怕用 PyTorch 写出了 15 个指标的可微版本，15 组内部测试还是全掉分，最后自动退回了原样。</li>
+          <li><strong>跨格点平滑收缩：</strong>虽然压低了一点降水噪声，但也把真的局地霜冻变化抹平了，总分几乎没动（<code>+0.000074</code>）。</li>
         </ul>
 
         <p>
-          最终我提交的 <code>R2-t08</code> 基准在全陆地三折验证上拿到 <code>0.145830</code>，在 <code>SSP2-4.5</code> 上拿到 <code>0.10229</code>。等前几名团队赛后把复现代码放出来，我也准备重点看看他们是怎么处理边缘阈值格点和逐日变率的。
+          最后提交的 <code>R2-t08</code> 基准在全陆地三折测试上是 <code>0.145830</code>，在 <code>SSP2-4.5</code> 上是 <code>0.10229</code>。等赛后前几名公开代码，我也打算好好看看他们是怎么处理边缘阈值格点和逐日波动的。
         </p>
       </article>
     </main>
