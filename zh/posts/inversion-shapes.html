@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>逆温与逆湿：为什么它们的垂直形状对被动遥感影响不同 | 王英夫</title>
+  <meta name="description" content="逆温和逆湿在低层大气里的成因完全不同，K 波段地基微波辐射计能测准总水汽量，却很难分辨薄逆湿的垂直形状。">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-title" href="../index.html">王英夫</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="../index.html#about">关于</a>
+        <a href="../index.html#research">研究</a>
+        <a href="../index.html#writing">笔记</a>
+        <a href="../index.html#contact">联系</a>
+        <span class="lang-switch" aria-label="语言切换">
+          <a href="../../posts/inversion-shapes.html" lang="en">EN</a> / <span class="lang-current" aria-current="page">中文</span> / <a href="../../ja/posts/inversion-shapes.html" lang="ja">日本語</a>
+        </span>
+      </nav>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; 返回主页</a>
+
+      <article>
+        <h1>逆温与逆湿：为什么它们的垂直形状对被动遥感影响不同</h1>
+        <p class="article-date">2026-12-15</p>
+
+        <p>
+          在大气垂直探测里，大家常常把“逆温”和“逆湿”放在一起说。两者在廓线上都是明显的折角，也都出现在最低几公里内，正好是数值预报和遥感反演最容易出误差的地方。
+        </p>
+
+        <p>
+          但如果拆开看它们的物理成因和辐射计实际收到的信号，这两件事完全不是一回事。
+        </p>
+
+        <h2>1. 稳定度盖子与平流湿层</h2>
+        <p>
+          <strong>逆温</strong>会直接压制垂直运动。暖空气盖在冷空气上面，层结非常稳定，湍流和上下混合都会被挡住。因为空气很难上下翻动，逆温层常常能维持得很薄、很尖锐，比如夜间贴地形成的辐射逆温，或者边界层顶的逆温。
+        </p>
+
+        <p>
+          <strong>逆湿</strong>靠自己稳不住大气。水汽比干空气略轻，高空多一层水汽并不会靠浮力拦住对流。逆湿通常是水平风把湿空气吹到了干空气上方，或者风切变把两团不同气团叠在了一起。没有强热力屏障护着，它的上下边界更容易被混合抹平，顶部也会受限于高空低温的饱和上限。
+        </p>
+
+        <p>
+          所以两者的常见形态本来就不一样：逆温偏向很薄的稳定边界，逆湿则常常是风吹过来的、较厚且悬在半空的湿层。
+        </p>
+
+        <h2>2. 为什么 K 波段微波看不出薄逆湿的形状</h2>
+        <p>
+          为了看清地基微波辐射计对逆湿形状到底有多敏感，我用 Rosenkranz (1998) 微波吸收模型做了一个晴空理想正演测试，对象是标准的 7 通道 K 波段水汽通道（<code>22.24</code> 到 <code>31.40 GHz</code>，垂直向上观测）。
+        </p>
+
+        <p>
+          我在 <code>1.0 km</code> 高度上加入了严格相等的水汽增量&mdash;&mdash;<code>0.50 mm</code> 柱水汽量，但给了两种极端形状：
+        </p>
+        <ul>
+          <li><strong>极薄尖峰：</strong>厚度 <code>100 m</code>，绝对湿度增加 <code>+5.0 g/m&sup3;</code>。</li>
+          <li><strong>宽缓湿层：</strong>厚度 <code>1000 m</code>，绝对湿度增加 <code>+0.5 g/m&sup3;</code>。</li>
+        </ul>
+
+        <p>
+          两者增加的总水量完全一样，7 个 K 波段通道算出来的亮温变化也几乎完全重合：
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>频率 (GHz)</th>
+                <th>100 m 尖峰 &Delta;T<sub>B</sub> (K)</th>
+                <th>1000 m 宽层 &Delta;T<sub>B</sub> (K)</th>
+                <th>两者差值 (K)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>22.24</td><td>+0.2982</td><td>+0.2986</td><td>-0.00038</td></tr>
+              <tr><td>23.04</td><td>+0.2822</td><td>+0.2824</td><td>-0.00024</td></tr>
+              <tr><td>23.84</td><td>+0.2445</td><td>+0.2446</td><td>-0.00009</td></tr>
+              <tr><td>25.44</td><td>+0.1886</td><td>+0.1886</td><td>-0.00007</td></tr>
+              <tr><td>26.24</td><td>+0.1754</td><td>+0.1755</td><td>-0.00008</td></tr>
+              <tr><td>27.84</td><td>+0.1662</td><td>+0.1663</td><td>-0.00011</td></tr>
+              <tr><td>31.40</td><td>+0.1800</td><td>+0.1801</td><td>-0.00014</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          100 米尖峰和 1000 米宽层在 7 个通道里的最大亮温差只有 <code>0.00038 K</code>（出现在 <code>22.24 GHz</code>）。常见地基微波辐射计的随机噪声大约在 <code>0.10 K</code> 左右，比这个差值大 260 倍；定标不确定度约 <code>0.50 K</code>，更是大 1,300 倍以上。哪怕天上出现一层人眼几乎看不见的薄云（液态水路径 <code>20 g/m&sup2;</code>），也会在 <code>22.24 GHz</code> 带来约 <code>6.0 K</code>、在 <code>31.40 GHz</code> 带来 <code>11.9 K</code> 的亮温跳升，直接盖过 <code>0.3 K</code> 左右的水汽信号。
+        </p>
+
+        <p>
+          在 <code>22.235 GHz</code> 附近，水汽吸收属于光学薄区，7 个通道的垂直权重函数都从近地面向上平滑衰减。所以垂直向上的 K 波段微波很适合测总柱水汽量，但没法把等水量的薄尖峰和宽湿层区分开。
+        </p>
+
+        <h2>3. 为什么逆温形状对传感器的影响不同</h2>
+        <p>
+          逆湿主要改变了吸收体的垂直分布，而逆温直接改变了热辐射发射源，也改变了气层之间的温度差。
+        </p>
+        <ul>
+          <li><strong>地基 V 波段微波（<code>51&ndash;58 GHz</code>）：</strong>空气里的氧气浓度几乎恒定，配合多仰角扫描，地基辐射计能较好抓到贴近地面的浅层逆温。但到了 <code>1&ndash;2 km</code> 以上，垂直分辨率会明显变粗，抬升逆温依然会被抹平（L&ouml;hnert &amp; Maier, 2012）。</li>
+          <li><strong>高光谱红外探测器：</strong>红外水汽通道依赖气层与背景（如地表）之间的温度差。一旦逆温削弱甚至反转了这层温差，红外对低层结构的敏感度就会下降&mdash;&mdash;这一点在星载红外针对极地和边界层的评估里已经有不少实证（Devasthale et al., 2011; Boylan et al., 2015）。</li>
+          <li><strong>多传感器联合：</strong>地基 K 波段微波不太受低层温差反转影响，而红外光谱仪和主动水汽激光雷达能补上更细的垂直结构，所以边界层里多传感器联合反演一直比单一被动波段更稳（Blumberg et al., 2015; Turner &amp; L&ouml;hnert, 2021）。</li>
+        </ul>
+
+        <p>
+          平时把边界层反演结果拿去和探空对比时，先分清这两套物理限制能省掉不少弯路。天顶 K 波段反演把薄逆湿抹平，多半是辐射传输本身的上限，而不是反演代码写错了&mdash;&mdash;关于这些观测极限的多站定量评估，也是我目前博士研究的一部分。
+        </p>
+
+        <h2>参考文献</h2>
+        <ul class="ref-list">
+          <li>Blumberg, W. G., Turner, D. D., L&ouml;hnert, U., &amp; Castleberry, S. (2015). Ground-based temperature and humidity profiling using spectral infrared and microwave observations. Part II: Actual retrieval performance in clear-sky and cloudy conditions. <em>Journal of Applied Meteorology and Climatology</em>, 54(11), 2305&ndash;2319.</li>
+          <li>Boylan, P., Wang, J., Cohn, S. A., Fetzer, E., Maddy, E. S., &amp; Wong, S. (2015). Validation of AIRS version 6 temperature profiles and surface-based inversions over Antarctica using Concordiasi dropsonde data. <em>Journal of Geophysical Research: Atmospheres</em>, 120(3), 992&ndash;1007. <a href="https://doi.org/10.1002/2014JD022551" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/2014JD022551</a></li>
+          <li>Devasthale, A., Sedlar, J., &amp; Tjernstr&ouml;m, M. (2011). Characteristics of water-vapour inversions observed over the Arctic by Atmospheric Infrared Sounder (AIRS) and radiosondes. <em>Atmospheric Chemistry and Physics</em>, 11, 9813&ndash;9823.</li>
+          <li>L&ouml;hnert, U., &amp; Maier, O. (2012). Operational profiling of temperature using ground-based microwave radiometry at Payerne: prospects and challenges. <em>Atmospheric Measurement Techniques</em>, 5. <a href="https://doi.org/10.5194/amt-5-1121-2012" target="_blank" rel="noopener noreferrer">https://doi.org/10.5194/amt-5-1121-2012</a></li>
+          <li>Rosenkranz, P. W. (1998). Water vapor microwave continuum absorption: A comparison of measurements and models. <em>Radio Science</em>, 33(4), 919&ndash;928. <a href="https://doi.org/10.1029/98RS01182" target="_blank" rel="noopener noreferrer">https://doi.org/10.1029/98RS01182</a></li>
+          <li>Turner, D. D., &amp; L&ouml;hnert, U. (2021). Ground-based temperature and humidity profiling: combining active and passive remote sensors. <em>Atmospheric Measurement Techniques</em>, 14, 3033&ndash;3048. <a href="https://doi.org/10.5194/amt-14-3033-2021" target="_blank" rel="noopener noreferrer">https://doi.org/10.5194/amt-14-3033-2021</a></li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      &copy; 2026 王英夫，京都大学
+    </footer>
+  </div>
+</body>
+</html>

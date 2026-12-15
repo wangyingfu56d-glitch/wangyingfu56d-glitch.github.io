@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temperature vs. Moisture Inversions: Why Their Vertical Shapes Affect Passive Sensors Differently | Yingfu Wang</title>
+  <meta name="description" content="Why temperature inversions and moisture inversions behave differently in the lower atmosphere, and why K-band microwave radiometers can measure total water vapor while missing a thin moisture jump.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-title" href="../index.html">Yingfu Wang</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#writing">Notes</a>
+        <a href="../index.html#contact">Contact</a>
+        <span class="lang-switch" aria-label="Language">
+          <span class="lang-current" aria-current="page">EN</span> / <a href="../zh/posts/inversion-shapes.html" lang="zh-CN">中文</a> / <a href="../ja/posts/inversion-shapes.html" lang="ja">日本語</a>
+        </span>
+      </nav>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; Back to home</a>
+
+      <article>
+        <h1>Temperature vs. Moisture Inversions: Why Their Vertical Shapes Affect Passive Sensors Differently</h1>
+        <p class="article-date">2026-12-15</p>
+
+        <p>
+          In atmospheric sounding, temperature inversions and moisture inversions are often grouped together. Both show up as sharp bends in a vertical profile, and both occur in the lowest few kilometers of the atmosphere where weather models and remote sensors have the hardest time.
+        </p>
+
+        <p>
+          Once you look at their physics and at how passive radiometers measure them, though, they behave very differently.
+        </p>
+
+        <h2>1. A stability lid versus an advected wet layer</h2>
+        <p>
+          A <strong>temperature inversion</strong> actively suppresses vertical motion. Warm air sitting above cooler air creates strong static stability, which damps turbulence and limits mixing. Because air resists overturning across that boundary, a temperature inversion can stay thin and sharp&mdash;whether it forms near the ground overnight or caps the top of the boundary layer.
+        </p>
+
+        <p>
+          A <strong>moisture inversion</strong> cannot stabilize the air on its own. Water vapor is slightly lighter than dry air, so a moist layer aloft does not block convection by buoyancy. Instead, moisture inversions usually appear when horizontal winds carry humid air over a drier layer, or when wind shear stacks two different air masses. Without a strong thermal barrier holding it in place, the edges mix more easily, and the moisture peak is bounded by colder saturation limits above.
+        </p>
+
+        <p>
+          Because of this, the two structures rarely share the same geometry. Temperature inversions tend to be thin stability boundaries; moisture inversions are often thicker, lifted layers shaped by wind transport.
+        </p>
+
+        <h2>2. Why K-band microwaves miss the shape of a thin moisture layer</h2>
+        <p>
+          To see how sensitive a ground-based microwave radiometer is to moisture shape, I ran a simple clear-sky forward-model test using the Rosenkranz (1998) absorption model for seven standard K-band water-vapor channels (<code>22.24</code> to <code>31.40 GHz</code>, zenith view).
+        </p>
+
+        <p>
+          I added the exact same amount of water vapor&mdash;<code>0.50 mm</code> of integrated water vapor&mdash;centered at <code>1.0 km</code> altitude, using two extreme vertical profiles:
+        </p>
+        <ul>
+          <li><strong>Sharp spike:</strong> a <code>100 m</code> layer with a <code>+5.0 g/m&sup3;</code> jump in absolute humidity.</li>
+          <li><strong>Broad layer:</strong> a <code>1000 m</code> layer with a <code>+0.5 g/m&sup3;</code> increase.</li>
+        </ul>
+
+        <p>
+          Both add the same total water mass, yet the seven K-band channels produce nearly identical brightness-temperature changes:
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Frequency (GHz)</th>
+                <th>100 m spike &Delta;T<sub>B</sub> (K)</th>
+                <th>1000 m layer &Delta;T<sub>B</sub> (K)</th>
+                <th>Difference (K)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>22.24</td><td>+0.2982</td><td>+0.2986</td><td>-0.00038</td></tr>
+              <tr><td>23.04</td><td>+0.2822</td><td>+0.2824</td><td>-0.00024</td></tr>
+              <tr><td>23.84</td><td>+0.2445</td><td>+0.2446</td><td>-0.00009</td></tr>
+              <tr><td>25.44</td><td>+0.1886</td><td>+0.1886</td><td>-0.00007</td></tr>
+              <tr><td>26.24</td><td>+0.1754</td><td>+0.1755</td><td>-0.00008</td></tr>
+              <tr><td>27.84</td><td>+0.1662</td><td>+0.1663</td><td>-0.00011</td></tr>
+              <tr><td>31.40</td><td>+0.1800</td><td>+0.1801</td><td>-0.00014</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          The largest difference between a <code>100 m</code> spike and a <code>1000 m</code> smear is <code>0.00038 K</code> at <code>22.24 GHz</code>. A typical ground-based microwave radiometer has random noise around <code>0.10 K</code>&mdash;roughly 260 times larger than that difference&mdash;and calibration uncertainty near <code>0.50 K</code> (over 1,300 times larger). Even a thin, barely visible low cloud (<code>20 g/m&sup2;</code> liquid water path) adds about <code>6.0 K</code> at <code>22.24 GHz</code> and <code>11.9 K</code> at <code>31.40 GHz</code>, easily overwhelming the <code>~0.3 K</code> moisture perturbation itself.
+        </p>
+
+        <p>
+          Near <code>22.235 GHz</code>, water-vapor absorption is optically thin and all seven vertical weighting functions decay smoothly with height from near the surface. As a result, a zenith K-band radiometer constrains total column water vapor well, but cannot separate a thin moisture spike from a broad hump of the same mass.
+        </p>
+
+        <h2>3. Why temperature inversions affect sensors differently</h2>
+        <p>
+          While a moisture inversion mainly redistributes the absorber, a temperature inversion directly changes the thermal emission source and the temperature contrast between layers.
+        </p>
+        <ul>
+          <li><strong>Ground-based V-band microwaves (<code>51&ndash;58 GHz</code>):</strong> Oxygen concentration is nearly constant, so multi-angle elevation scans can resolve shallow, surface-based temperature inversions reasonably well. Above roughly <code>1&ndash;2 km</code>, however, vertical resolution drops quickly and elevated inversions are still smoothed out (L&ouml;hnert &amp; Maier, 2012).</li>
+          <li><strong>Hyperspectral infrared sounders:</strong> Infrared water-vapor channels depend on the temperature difference between the moist layer and the background (such as the surface). When a temperature inversion weakens or flips that contrast, infrared retrievals lose sensitivity to low-level structure&mdash;a well-documented issue in polar and boundary-layer studies with spaceborne infrared sounders (Devasthale et al., 2011; Boylan et al., 2015).</li>
+          <li><strong>Multi-sensor combinations:</strong> Because ground-based K-band microwaves are less sensitive to low-level thermal contrast while infrared spectrometers and active lidars add finer vertical detail, combining sensors consistently outperforms any single passive band in the boundary layer (Blumberg et al., 2015; Turner &amp; L&ouml;hnert, 2021).</li>
+        </ul>
+
+        <p>
+          In my own work checking boundary-layer retrievals against radiosondes, keeping these two mechanisms apart saves a lot of guesswork. When a zenith K-band retrieval smooths out a thin moisture jump, that is usually a radiative-transfer limit rather than a bug in the retrieval code&mdash;and multi-station quantitative checks of these limits are part of my ongoing doctoral work.
+        </p>
+
+        <h2>References</h2>
+        <ul class="ref-list">
+          <li>Blumberg, W. G., Turner, D. D., L&ouml;hnert, U., &amp; Castleberry, S. (2015). Ground-based temperature and humidity profiling using spectral infrared and microwave observations. Part II: Actual retrieval performance in clear-sky and cloudy conditions. <em>Journal of Applied Meteorology and Climatology</em>, 54(11), 2305&ndash;2319.</li>
+          <li>Boylan, P., Wang, J., Cohn, S. A., Fetzer, E., Maddy, E. S., &amp; Wong, S. (2015). Validation of AIRS version 6 temperature profiles and surface-based inversions over Antarctica using Concordiasi dropsonde data. <em>Journal of Geophysical Research: Atmospheres</em>, 120(3), 992&ndash;1007. <a href="https://doi.org/10.1002/2014JD022551" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/2014JD022551</a></li>
+          <li>Devasthale, A., Sedlar, J., &amp; Tjernstr&ouml;m, M. (2011). Characteristics of water-vapour inversions observed over the Arctic by Atmospheric Infrared Sounder (AIRS) and radiosondes. <em>Atmospheric Chemistry and Physics</em>, 11, 9813&ndash;9823.</li>
+          <li>L&ouml;hnert, U., &amp; Maier, O. (2012). Operational profiling of temperature using ground-based microwave radiometry at Payerne: prospects and challenges. <em>Atmospheric Measurement Techniques</em>, 5. <a href="https://doi.org/10.5194/amt-5-1121-2012" target="_blank" rel="noopener noreferrer">https://doi.org/10.5194/amt-5-1121-2012</a></li>
+          <li>Rosenkranz, P. W. (1998). Water vapor microwave continuum absorption: A comparison of measurements and models. <em>Radio Science</em>, 33(4), 919&ndash;928. <a href="https://doi.org/10.1029/98RS01182" target="_blank" rel="noopener noreferrer">https://doi.org/10.1029/98RS01182</a></li>
+          <li>Turner, D. D., &amp; L&ouml;hnert, U. (2021). Ground-based temperature and humidity profiling: combining active and passive remote sensors. <em>Atmospheric Measurement Techniques</em>, 14, 3033&ndash;3048. <a href="https://doi.org/10.5194/amt-14-3033-2021" target="_blank" rel="noopener noreferrer">https://doi.org/10.5194/amt-14-3033-2021</a></li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      &copy; 2026 Yingfu Wang, Kyoto University
+    </footer>
+  </div>
+</body>
+</html>

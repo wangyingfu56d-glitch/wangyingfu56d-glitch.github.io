@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>気温逆転と湿度逆転：鉛直形状がパッシブ観測に与える影響の違い | 王 英夫</title>
+  <meta name="description" content="大気下層における気温逆転と湿度逆転の物理的な違いと、Kバンド地上マイクロ波放射計が総水蒸気量を測れても薄い湿度逆転の形を見分けられない理由のメモ。">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-title" href="../index.html">王 英夫</a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="../index.html#about">自己紹介</a>
+        <a href="../index.html#research">研究</a>
+        <a href="../index.html#writing">ノート</a>
+        <a href="../index.html#contact">連絡先</a>
+        <span class="lang-switch" aria-label="言語切替">
+          <a href="../../posts/inversion-shapes.html" lang="en">EN</a> / <a href="../../zh/posts/inversion-shapes.html" lang="zh-CN">中文</a> / <span class="lang-current" aria-current="page">日本語</span>
+        </span>
+      </nav>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; ホームへ戻る</a>
+
+      <article>
+        <h1>気温逆転と湿度逆転：鉛直形状がパッシブ観測に与える影響の違い</h1>
+        <p class="article-date">2026-12-15</p>
+
+        <p>
+          高層気象観測では、気温の逆転層と湿度（水蒸気）の逆転層がまとめて語られることがよくあります。どちらも鉛直プロファイルの鋭い折れ曲がりとして現れ、数値予報モデルやリモートセンシングが苦手とする地上付近の数 km に集中しているためです。
+        </p>
+
+        <p>
+          ただ、成り立ちの物理とパッシブ放射計が実際に受け取る信号を比べてみると、両者の性質は大きく異なります。
+        </p>
+
+        <h2>1. 安定な「ふた」と移流で運ばれる湿潤層</h2>
+        <p>
+          <strong>気温逆転</strong>は鉛直方向の動きを直接抑えます。冷たい空気の上に暖かい空気が乗ると静的安定度が強まり、乱流や上下の混合が抑えられます。空気の入れ替わりが起きにくいため、夜間の接地逆転や境界層上端の逆転のように、薄くて鋭い境界を保ちやすくなります。
+        </p>
+
+        <p>
+          一方、<strong>湿度逆転</strong>だけでは大気を安定化できません。水蒸気は乾燥空気よりわずかに軽いため、上空に湿った層があっても浮力で対流を止める働きは持ちません。多くの場合、水平風が乾いた空気の上に湿った空気を運んできたり、鉛直シアで異なる気団が重なったりして形成されます。強い熱的な障壁がないため縁は混合でなだらかになりやすく、上端は低温による飽和上限で抑えられます。
+        </p>
+
+        <p>
+          そのため、気温逆転は薄い安定境界になりやすいのに対し、湿度逆転は風に運ばれた比較的厚い上空の湿潤層として現れることが多くなります。
+        </p>
+
+        <h2>2. Kバンドのマイクロ波が薄い湿度逆転の形を見分けられない理由</h2>
+        <p>
+          地上マイクロ波放射計が水蒸気プロファイルの形にどの程度敏感かを確かめるため、Rosenkranz (1998) の吸収モデルを使い、標準的な Kバンド7チャンネル（<code>22.24</code>&ndash;<code>31.40 GHz</code>、天頂観測）の晴天順計算を行いました。
+        </p>
+
+        <p>
+          高度 <code>1.0 km</code> を中心に、まったく同じ総水蒸気量（<code>0.50 mm</code>）を次の2種類の極端な形で加えています。
+        </p>
+        <ul>
+          <li><strong>薄い鋭いピーク：</strong>層厚 <code>100 m</code>、絶対湿度 <code>+5.0 g/m&sup3;</code>。</li>
+          <li><strong>広いなだらかな層：</strong>層厚 <code>1000 m</code>、絶対湿度 <code>+0.5 g/m&sup3;</code>。</li>
+        </ul>
+
+        <p>
+          加えた水蒸気量は同一ですが、7チャンネルの輝度温度変化はほぼ完全に重なります。
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>周波数 (GHz)</th>
+                <th>100 m ピーク &Delta;T<sub>B</sub> (K)</th>
+                <th>1000 m 広層 &Delta;T<sub>B</sub> (K)</th>
+                <th>差 (K)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>22.24</td><td>+0.2982</td><td>+0.2986</td><td>-0.00038</td></tr>
+              <tr><td>23.04</td><td>+0.2822</td><td>+0.2824</td><td>-0.00024</td></tr>
+              <tr><td>23.84</td><td>+0.2445</td><td>+0.2446</td><td>-0.00009</td></tr>
+              <tr><td>25.44</td><td>+0.1886</td><td>+0.1886</td><td>-0.00007</td></tr>
+              <tr><td>26.24</td><td>+0.1754</td><td>+0.1755</td><td>-0.00008</td></tr>
+              <tr><td>27.84</td><td>+0.1662</td><td>+0.1663</td><td>-0.00011</td></tr>
+              <tr><td>31.40</td><td>+0.1800</td><td>+0.1801</td><td>-0.00014</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          <code>100 m</code> の鋭いピークと <code>1000 m</code> の広い層との最大差は、<code>22.24 GHz</code> でもわずか <code>0.00038 K</code> です。一般的な地上マイクロ波放射計のランダムノイズは約 <code>0.10 K</code>（この差の約260倍）、校正の不確かさは約 <code>0.50 K</code>（1,300倍以上）あります。さらに目に見えにくい薄い低層雲（雲水量 <code>20 g/m&sup2;</code>）が入るだけで、<code>22.24 GHz</code> で約 <code>6.0 K</code>、<code>31.40 GHz</code> で <code>11.9 K</code> も輝度温度が上がり、<code>0.3 K</code> 程度の水蒸気シグナルを覆い隠します。
+        </p>
+
+        <p>
+          <code>22.235 GHz</code> 付近の水蒸気吸収は光学的に薄く、7チャンネルすべての重み関数が地表付近から上空へ向かって滑らかに減衰します。したがって天頂 Kバンド観測は総水蒸気量の把握には向いていますが、同じ水蒸気量の鋭いピークとなだらかな層を見分けることはできません。
+        </p>
+
+        <h2>3. 気温逆転が観測に与える影響の違い</h2>
+        <p>
+          湿度逆転が主に吸収体の分布を変えるのに対し、気温逆転は熱放射の源そのものと層間の温度差を直接変えます。
+        </p>
+        <ul>
+          <li><strong>地上 Vバンドマイクロ波（<code>51&ndash;58 GHz</code>）：</strong>酸素濃度はほぼ一定なので、複数仰角のスキャンを組み合わせると地表付近の浅い接地逆転は比較的よく捉えられます。しかし高度 <code>1&ndash;2 km</code> を超えると鉛直分解能が急に落ち、上空の逆転層は平滑化されます（L&ouml;hnert &amp; Maier, 2012）。</li>
+          <li><strong>ハイパースペクトル赤外サウンダ：</strong>赤外の水蒸気チャンネルは、湿潤層と背景（地表面など）との温度差に依存します。気温逆転によってその熱コントラストが弱まったり反転したりすると、下層構造への感度が落ちます。衛星赤外を使った極域や境界層の検証でも、この難しさが繰り返し報告されています（Devasthale et al., 2011; Boylan et al., 2015）。</li>
+          <li><strong>複数センサーの併用：</strong>地上 Kバンドマイクロ波は下層の温度差反転の影響を受けにくく、赤外分光計や水蒸気ライダーなどの能動センサーは細かい鉛直構造を補えます。そのため境界層では単一バンドより複数観測の組み合わせが一貫して有利になります（Blumberg et al., 2015; Turner &amp; L&ouml;hnert, 2021）。</li>
+        </ul>
+
+        <p>
+          境界層の推定結果をラジオゾンデと突き合わせるとき、この2つの物理的な仕組みを分けて考えておくと原因の切り分けが楽になります。天頂 Kバンド推定で薄い湿度逆転が丸められていても、多くの場合はコードの不具合ではなく放射伝達の限界です。こうした観測限界の複数地点での定量評価は、現在の博士研究の一部として進めています。
+        </p>
+
+        <h2>参考文献</h2>
+        <ul class="ref-list">
+          <li>Blumberg, W. G., Turner, D. D., L&ouml;hnert, U., &amp; Castleberry, S. (2015). Ground-based temperature and humidity profiling using spectral infrared and microwave observations. Part II: Actual retrieval performance in clear-sky and cloudy conditions. <em>Journal of Applied Meteorology and Climatology</em>, 54(11), 2305&ndash;2319.</li>
+          <li>Boylan, P., Wang, J., Cohn, S. A., Fetzer, E., Maddy, E. S., &amp; Wong, S. (2015). Validation of AIRS version 6 temperature profiles and surface-based inversions over Antarctica using Concordiasi dropsonde data. <em>Journal of Geophysical Research: Atmospheres</em>, 120(3), 992&ndash;1007. <a href="https://doi.org/10.1002/2014JD022551" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/2014JD022551</a></li>
+          <li>Devasthale, A., Sedlar, J., &amp; Tjernstr&ouml;m, M. (2011). Characteristics of water-vapour inversions observed over the Arctic by Atmospheric Infrared Sounder (AIRS) and radiosondes. <em>Atmospheric Chemistry and Physics</em>, 11, 9813&ndash;9823.</li>
+          <li>L&ouml;hnert, U., &amp; Maier, O. (2012). Operational profiling of temperature using ground-based microwave radiometry at Payerne: prospects and challenges. <em>Atmospheric Measurement Techniques</em>, 5. <a href="https://doi.org/10.5194/amt-5-1121-2012" target="_blank" rel="noopener noreferrer">https://doi.org/10.5194/amt-5-1121-2012</a></li>
+          <li>Rosenkranz, P. W. (1998). Water vapor microwave continuum absorption: A comparison of measurements and models. <em>Radio Science</em>, 33(4), 919&ndash;928. <a href="https://doi.org/10.1029/98RS01182" target="_blank" rel="noopener noreferrer">https://doi.org/10.1029/98RS01182</a></li>
+          <li>Turner, D. D., &amp; L&ouml;hnert, U. (2021). Ground-based temperature and humidity profiling: combining active and passive remote sensors. <em>Atmospheric Measurement Techniques</em>, 14, 3033&ndash;3048. <a href="https://doi.org/10.5194/amt-14-3033-2021" target="_blank" rel="noopener noreferrer">https://doi.org/10.5194/amt-14-3033-2021</a></li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      &copy; 2026 王 英夫（京都大学）
+    </footer>
+  </div>
+</body>
+</html>

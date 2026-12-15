@@ -232,6 +232,55 @@ pre code {
   color: var(--muted);
 }
 
+/* Data Table & References */
+.table-wrap {
+  margin: 1.25rem 0 1.4rem;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans", "Yu Gothic UI", Helvetica, Arial, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.48rem 0.65rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th:first-child,
+.data-table td:first-child {
+  text-align: left;
+}
+
+.data-table thead th {
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.data-table tbody tr + tr td {
+  border-top: 1px solid var(--border);
+}
+
+.ref-list {
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.ref-list li {
+  margin-bottom: 0.6rem;
+}
+
 /* Footer */
 .site-footer {
   margin-top: 3rem;
