@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does a Closer Typhoon Mean Heavier Rain? Evidence from 25 Years of Japanese Records | Yingfu Wang</title>
+  <meta name="description" content="An analysis of 25 Japanese typhoon seasons (2000–2024) examining column water vapour lead times, peak rainfall timing offsets, and the scatter between storm distance and 24-hour rainfall.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-title" href="../index.html">Yingfu Wang</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#writing">Notes</a>
+        <a href="../index.html#contact">Contact</a>
+        <span class="lang-switch" aria-label="Language">
+          <span class="lang-current" aria-current="page">EN</span> / <a href="../zh/posts/typhoon-distance-wind-rain.html" lang="zh-CN">中文</a> / <a href="../ja/posts/typhoon-distance-wind-rain.html" lang="ja">日本語</a>
+        </span>
+      </nav>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; Back to home</a>
+
+      <article>
+        <h1>Does a Closer Typhoon Mean Heavier Rain? Evidence from 25 Years of Japanese Records</h1>
+        <p class="article-date">2026-12-18</p>
+
+        <p>
+          A common assumption when reading typhoon track maps is simple: a closer storm center brings stronger wind and heavier rain, with the worst rainfall near closest approach. Public records from 2000 to 2024 allow a direct test of this view across six Japanese coastal and island stations: Ishigakijima, Naha, Kagoshima, Fukuoka, Hachijojima, and Sendai.
+        </p>
+
+        <p>
+          JMA RSMC Tokyo Best Track positions were aligned with NOAA IGRA v2 radiosondes and hourly ERA5 records. Removing 36 cases where another closer typhoon passed the same station within 48 hours leaves <strong>1,075</strong> isolated encounters within 1,000 km, including <strong>423</strong> passages within 300 km. All figures and statistics below use this single isolated dataset.
+        </p>
+
+        <h2 id="moisture">1. Column Water Vapour Rises Ahead of Wind and Rain</h2>
+
+        <p>
+          Near the surface, typhoon wind and rain often intensify only hours before passage. Total column water vapour measured by radiosondes (precipitable water, PW) begins rising much earlier.
+        </p>
+
+        <p>
+          To remove seasonal variation between midsummer and late autumn, each station&rsquo;s monthly median PW was subtracted from every sounding to obtain an anomaly. All <code>423</code> isolated close passages (<code>&le; 300 km</code>) were then aligned on closest approach (<code>0 h</code>).
+        </p>
+
+        <figure class="diagram-fig">
+          <div class="diagram-frame">
+            <img src="../assets/fig1_moisture_leads_wind_rain.png" alt="Composite timeline and approach-distance profile of column water vapour anomaly, hourly rainfall, and 10 m wind speed across 423 isolated close typhoon passages" loading="lazy">
+          </div>
+          <figcaption>Figure 1: Composite evolution across 423 isolated close passages (&le; 300 km, 2000&ndash;2024, six Japanese stations). Panel (a) aligns storms to closest approach (0 h). Solid orange circles show median IGRA v2 column water vapour anomaly with the interquartile band, and the dashed blue line shows ERA5 mean hourly rainfall. Panel (b) plots water vapour anomaly (orange circles) and median 10 m wind speed (dashed blue squares) by storm distance during approach.</figcaption>
+        </figure>
+
+        <p>
+          Figure 1a shows this lead time clearly. At <code>&minus;72 h</code>, median PW anomaly sits near the monthly normal (<code>&minus;0.2 mm</code>). By <code>&minus;36 h</code>, mean hourly rain stays low at <code>0.37 mm/h</code>, while PW anomaly reaches <code>+5.4 mm</code>. At <code>&minus;24 h</code>, PW anomaly hits <code>+7.4 mm</code>, nearly two-thirds of its <code>0 h</code> peak (<code>+11.4 mm</code>). At that hour, mean rain is only <code>0.60 mm/h</code> and median 10 m wind stays at <code>7.2 m/s</code>.
+        </p>
+
+        <p>
+          Event-by-event onset statistics confirm the same offset. Column water vapour crosses <code>+8 mm</code> above normal at a median of <strong>36 hours before closest approach</strong>, when the storm center is still <strong>637 km</strong> away. Rain of at least <code>2 mm/h</code> begins later, at a median of <strong>19.5 hours before</strong> (<strong>418 km</strong>). Strong winds (<code>&ge; 10.8 m/s</code>) start at a median of <strong>20 hours before</strong> (<strong>421 km</strong>).
+        </p>
+
+        <p>
+          Grouping observations by center distance shows the same pattern (Figure 1b). When a typhoon is still <strong>500&ndash;700 km</strong> away, column water vapour already exceeds the monthly median by <strong><code>+5.3</code> to <code>+6.6 mm</code></strong>. In the same distance band, mean rain remains <code>0.36&ndash;0.41 mm/h</code> and median wind stays between <code>6.5</code> and <code>7.0 m/s</code>. Winds exceed <code>10.8 m/s</code> and rainfall increases sharply only inside 300 km.
+        </p>
+
+        <p>
+          Operational radiosondes launch every 12 hours, so paired onset differences are coarse. Even with that limit, PW leads rain in <code>61.6%</code> of paired events (Wilcoxon <em>p</em> = 1.8 &times; 10<sup>&minus;9</sup>). Hourly ERA5 surface specific humidity anomalies (<code>&ge; +1.5 g/kg</code> for at least 3 hours) remove the 12-hour step. In that hourly record, surface moisture rises a median of <strong>14 hours</strong> before rain (<code>68.0%</code> of events) and <strong>12 hours</strong> before strong wind (<code>62.3%</code>).
+        </p>
+
+        <p>
+          This lead reflects a difference in spatial scale. Strong winds and heavy rain depend on steep pressure gradients and deep ascent near the eyewall and inner rainbands, mostly within a few hundred kilometers of the center. Broad southerly or easterly outer flow extends much farther. It transports warm, moist tropical air over land while the storm center is still 600&ndash;700 km offshore.
+        </p>
+
+        <h2 id="timing">2. Peak Rainfall Timing Often Misses Closest Approach</h2>
+
+        <p>
+          Once a typhoon moves within 300 km, pressure, wind, and rain do not peak together. Among the 423 isolated close passages, <strong>373</strong> produced peak hourly rain of at least <code>2 mm/h</code>. For those 373 storms, the hours of minimum sea-level pressure, peak 10 m wind, and peak hourly rain were recorded relative to <code>0 h</code>.
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Median peak offset</th>
+                <th>Within &plusmn;3 h</th>
+                <th>Outside &plusmn;3 h</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Minimum sea-level pressure</td><td>0.0 h</td><td><strong>81.0%</strong></td><td>19.0%</td></tr>
+              <tr><td>Peak 10 m wind speed</td><td>0.0 h</td><td>57.9%</td><td>42.1%</td></tr>
+              <tr><td>Peak hourly rainfall</td><td><strong>&minus;1.0 h</strong></td><td>44.0%</td><td><strong>56.0%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Sea-level pressure tracks storm position closely: <code>81.0%</code> of events reach minimum pressure within three hours of closest approach, with a median offset of <code>0.0 h</code>. Peak 10 m wind also clusters near <code>0 h</code>.
+        </p>
+
+        <p>
+          Peak hourly rainfall is far more dispersed. In <strong>56.0%</strong> of storms, the heaviest rain hour falls <strong>more than 3 hours away</strong> from closest approach; in <strong>36.2%</strong>, it falls <strong>more than 6 hours away</strong>. The offset leans early. Exactly <strong>58.7%</strong> of events peak before <code>0 h</code>, with a median offset of <strong><code>&minus;1.0 h</code></strong> and an interquartile range from <code>&minus;5.0 h</code> to <code>+3.0 h</code>.
+        </p>
+
+        <figure class="diagram-fig">
+          <div class="diagram-frame">
+            <img src="../assets/fig2_peak_rain_lead_lag.png" alt="Composite hourly rainfall for left versus right sides of the typhoon track, and timing histograms for peak rain versus lowest sea-level pressure" loading="lazy">
+          </div>
+          <figcaption>Figure 2: Panel (a) shows mean hourly rainfall aligned to closest approach (0 h) across 423 isolated passages. Solid dark blue marks the left (west) side of storm motion (n = 215), and dashed light blue marks the right (east) side (n = 208). The orange dot highlights the left-side peak at &minus;1 h. Panel (b) shows 1-hour timing distributions across 373 rain-producing passages. Bars show peak hourly rain (solid orange outside &plusmn;3 h: 56.0%; hatched blue within &plusmn;3 h: 44.0%). The dark blue line shows lowest pressure (81.0% within &plusmn;3 h).</figcaption>
+        </figure>
+
+        <p>
+          Separating stations by which side of the storm track they occupy shows a distinct left&ndash;right asymmetry (Figure 2a). For typhoons moving north or northeast near Japan, the right side corresponds roughly to the east and the left side to the west.
+        </p>
+
+        <p>
+          Wind speeds follow the standard dangerous-semicircle pattern. On the <strong>right (east)</strong> side, storm forward motion adds to cyclonic rotation. Median peak wind reaches <strong><code>17.4 m/s</code></strong> there, compared with <strong><code>13.2 m/s</code></strong> on the <strong>left (west)</strong> side (Mann-Whitney <em>p</em> = 1.6 &times; 10<sup>&minus;6</sup>).
+        </p>
+
+        <p>
+          Rainfall timing behaves differently on the two sides. On the left (west) side, rain peaks earlier and ends faster. Peak rain arrives before <code>0 h</code> in <strong>67.7%</strong> of left-side passages, with a median offset of <strong><code>&minus;2.0 h</code></strong>. Composite hourly rainfall reaches <code>4.49 mm/h</code> at <code>&minus;1 h</code> and drops to <code>1.62 mm/h</code> by <code>+3 h</code> as drier northerly to northwesterly air wraps behind the center. On the right (east) side, the median peak sits at <strong><code>0.0 h</code></strong>, and the share peaking before <code>0 h</code> falls to <code>49.2%</code> (left&ndash;right timing difference, <em>p</em> = 0.0054). Warm, moist southerly flow continues from <code>+1</code> to <code>+5 h</code>, so composite rainfall declines slowly and still averages <code>2.61 mm/h</code> at <code>+3 h</code>.
+        </p>
+
+        <p>
+          Total 24-hour rainfall is also slightly higher on the left side (<code>65.7 mm</code> vs. <code>52.7 mm</code>, <em>p</em> = 0.047), though the timing contrast is clearer. As typhoons move north near Japan, moist air ahead of the center often ascends along mid-latitude fronts or cooler air on the front-left flank and forms a broad pre-passage rain shield. Consequently, stronger winds and slower post-passage rain decay characterize the right side, whereas pre-passage peak rainfall is more common on the left.
+        </p>
+
+        <h2 id="counterexamples">3. Distance&ndash;Rainfall Scatter and Extreme Counter-Examples</h2>
+
+        <p>
+          Across all <strong>1,075</strong> isolated encounters within 1,000 km, closest distance correlates negatively with maximum 24-hour rainfall (Spearman &rho; = &minus;0.71). On average, closer storms bring more rain.
+        </p>
+
+        <p>
+          Still, individual events scatter widely around that trend. In linear regression, <strong>closest approach distance explains only 32.7% of 24-hour rainfall variance</strong> (<em>R</em><sup>2</sup> = 0.33; peak wind shows a similar <em>R</em><sup>2</sup> = 0.30). Roughly two-thirds of the variation depends on other factors.
+        </p>
+
+        <p>
+          Figure 3a plots all 1,075 encounters and shows substantial departures at both ends of the distance range. Because a ~31 km reanalysis grid smooths local rain peaks, representative extreme cases without another cyclone within five days were cross-checked against official JMA hourly station rain gauges (Figure 3b).
+        </p>
+
+        <figure class="diagram-fig">
+          <div class="diagram-frame">
+            <img src="../assets/fig3_correlation_failure_atlas.png" alt="Scatter atlas of closest approach distance versus 24-hour rainfall across 1,075 isolated typhoon encounters, paired with JMA rain-gauge verified counter-examples" loading="lazy">
+          </div>
+          <figcaption>Figure 3: Panel (a) plots closest approach distance against ERA5 maximum 24-hour rainfall for 1,075 isolated encounters (2000&ndash;2024). The dark line tracks 100 km binned medians. Filled orange circles mark distant heavy rain (&gt; 500 km, &ge; 50 mm; n = 11), and blue-outlined diamonds mark close weak rain (&le; 100 km, &le; 25 mm; n = 11). Panel (b) shows official JMA station maximum 24-hour rainfall for four clean distant heavy cases (solid orange) and four close weak cases (hatched blue).</figcaption>
+        </figure>
+
+        <h3>Distant Heavy Rain (&gt; 500 km)</h3>
+
+        <p>
+          Of 425 isolated encounters remaining beyond 500 km, <strong>11 cases (2.6%)</strong> still exceeded <code>50 mm</code> in 24 hours in ERA5. Radiosondes show elevated moisture in these events: median PW reached <strong><code>54.8 mm</code></strong>, compared with <strong><code>46.8 mm</code></strong> during weak distant passages (<code>&lt; 10 mm</code>).
+        </p>
+
+        <p>
+          Official JMA rain gauges verify four unconfounded examples. During Typhoon Danas (2019), the storm center tracked north toward Korea and passed <strong>531 km</strong> from Kagoshima with peak station wind of <code>12.3 m/s</code>. Overhead PW reached <code>60.3 mm</code>, and Kagoshima recorded <strong><code>131.5 mm</code></strong> in 24 hours (peak <strong><code>22.5 mm/h</code></strong>). Three other clean cases show the same pattern. Typhoon Etau (2009) at Sendai (<strong>541 km</strong>) produced <strong><code>95.5 mm</code></strong> (peak <code>20.5 mm/h</code>), and Typhoon Francisco (2013) at Fukuoka (<strong>590 km</strong>) brought <strong><code>70.5 mm</code></strong>. Typhoon Nida (2004) passed <strong>618 km</strong> from Kagoshima with peak wind of only <code>5.3 m/s</code>, yet the gauge still recorded <strong><code>67.5 mm</code></strong>.
+        </p>
+
+        <p>
+          In these remote heavy-rain events, outer tropical moisture transport interacts with a mid-latitude front or coastal terrain. Even far from the center, sustained moisture supply into a frontal zone or windward slope can generate more than 100 mm of rain.
+        </p>
+
+        <h3>Close Weak Rain (&le; 100 km)</h3>
+
+        <p>
+          Conversely, the 145 isolated passages within 100 km had a median 24-hour rainfall of <code>82.8 mm</code>, yet <strong>11 cases (7.6%, roughly 1 in 13)</strong> remained at or below <code>25 mm</code> in ERA5.
+        </p>
+
+        <p>
+          JMA rain gauges confirm four clean examples at close range. Typhoon Nakri (2002) passed <strong>88 km</strong> from Naha with winds up to <code>14.1 m/s</code> and overhead PW of <strong><code>67.8 mm</code></strong>, higher than at Kagoshima during Danas. Yet Naha collected only <strong><code>2.5 mm</code></strong> in 24 hours (peak <code>0.5 mm/h</code>). Typhoon Leepi (2018) passed <strong>17 km</strong> from Fukuoka under <code>59.2 mm</code> of water vapour after deep convection weakened over Kyushu, leaving only <strong><code>3.5 mm</code></strong> (peak wind <code>6.0 m/s</code>). Typhoon Bolaven (2000) at Naha (<strong>98 km</strong>) and Typhoon Etau (2003) at Sendai (<strong>80 km</strong>) produced <strong><code>5.0 mm</code></strong> and <strong><code>14.5 mm</code></strong>.
+        </p>
+
+        <p>
+          Comparing Nakri and Danas clarifies the physical controls. Naha sat <code>88 km</code> from a typhoon under <code>67.8 mm</code> of water vapour and received <code>2.5 mm</code> of rain. Kagoshima sat <code>531 km</code> from Danas under <code>60.3 mm</code> of water vapour and received <code>131.5 mm</code>. Column water vapour is a necessary condition, not a sufficient one. Heavy rainfall also requires sustained lifting, which depends on eyewall convective symmetry, vertical wind shear, storm speed, and local terrain. Without effective ascent, humid air produces little rain; with frontal or orographic lifting, outer moisture from a distant typhoon can still cause heavy rainfall.
+        </p>
+
+        <h2 id="takeaway">4. Summary</h2>
+
+        <p>
+          Across 25 typhoon seasons at six Japanese stations, moisture, wind, and rainfall respond on different time and space scales. Column water vapour typically increases more than a day before surface wind and rain strengthen, while the storm center is still 500&ndash;700 km away.
+        </p>
+
+        <p>
+          Once a typhoon passes within 300 km, more than half of peak rainfall hours occur over 3 hours away from closest approach. The right side of the track experiences stronger winds and slower post-passage rain decay, whereas the left side more often peaks several hours before passage. Distance alone accounts for only about one-third of 24-hour rainfall variance. Assessing typhoon rainfall risk therefore requires looking at ambient moisture, station position relative to the track, and nearby frontal or terrain lifting.
+        </p>
+
+        <h2>Data &amp; Method Notes</h2>
+
+        <p>
+          The analysis uses six public Japanese radiosonde and meteorological stations from 2000 to 2024: Ishigakijima (<code>47918</code>), Naha (<code>47936</code>), Kagoshima (<code>47827</code>), Fukuoka (<code>47807</code>), Hachijojima (<code>47678</code>), and Sendai (<code>47590</code>). Track, radiosonde, and ERA5 timelines were aligned in UTC. For JMA hourly rain-gauge cross-checks, rolling 24-hour maximum rainfall was computed inside a 72-hour JST window centered on closest approach.
+        </p>
+
+        <p>
+          Named storms reaching at least Tropical Storm strength (JMA grades 3&ndash;5) were extracted from JMA RSMC Tokyo Best Track data and linearly interpolated to hourly positions to find closest approach time and distance. Each storm had to retain tropical-cyclone status at closest approach. Excluding 36 overlaps where another named cyclone passed closer to the same station within <code>&plusmn;48 h</code> leaves a single isolated dataset (<code>N = 1,075</code>, including <code>423</code> passages within 300 km) used throughout the note.
+        </p>
+
+        <p>
+          Radiosonde PW onset (<code>&ge; +8 mm</code> anomaly) was searched in <code>[&minus;72 h, 0 h]</code> relative to closest approach. In ERA5, surface specific humidity (<code>&ge; +1.5 g/kg</code> for at least 3 h), rain (<code>&ge; 2 mm/h</code>), and strong wind (<code>&ge; 10.8 m/s</code>) were searched in <code>[&minus;72 h, +12 h]</code>. Peak timing for lowest pressure, strongest wind, and peak hourly rain was searched in <code>[&minus;36 h, +36 h]</code>. Event maximum 24-hour rainfall used rolling 24-hour totals ending in <code>[&minus;12 h, +36 h]</code>.
+        </p>
+
+        <p>
+          The 25-year hourly series uses ~31 km ERA5 reanalysis, which smooths sharp point peaks relative to a single rain gauge. Every named counter-example in Section 3 was therefore verified against official JMA station gauges and screened for any other nearby cyclone within five days.
+        </p>
+
+        <h2>References</h2>
+        <ul class="ref-list">
+          <li>Japan Meteorological Agency (JMA), RSMC Tokyo&ndash;Typhoon Center. <em>Best Track Data (1951&ndash;present)</em>. <a href="https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/trackarchives.html" target="_blank" rel="noopener noreferrer">https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/trackarchives.html</a></li>
+          <li>Durre, I., Yin, X., Vose, R. S., Applequist, S., &amp; Arnfield, J. (2018). Enhancing the Data Coverage in the Integrated Global Radiosonde Archive. <em>Journal of Atmospheric and Oceanic Technology</em>, 35(9), 1753&ndash;1770. <a href="https://doi.org/10.1175/JTECH-D-17-0223.1" target="_blank" rel="noopener noreferrer">https://doi.org/10.1175/JTECH-D-17-0223.1</a></li>
+          <li>Hersbach, H., et al. (2020). The ERA5 global reanalysis. <em>Quarterly Journal of the Royal Meteorological Society</em>, 146(730), 1999&ndash;2049. <a href="https://doi.org/10.1002/qj.3803" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/qj.3803</a></li>
+          <li>Japan Meteorological Agency (JMA). <em>Historical Weather Data Archive (Hourly Station Observations)</em>. <a href="https://www.data.jma.go.jp/stats/etrn/" target="_blank" rel="noopener noreferrer">https://www.data.jma.go.jp/stats/etrn/</a></li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      &copy; 2026 Yingfu Wang, Kyoto University
+    </footer>
+  </div>
+</body>
+</html>

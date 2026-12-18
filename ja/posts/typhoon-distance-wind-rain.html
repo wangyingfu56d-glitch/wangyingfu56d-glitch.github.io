@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>台風は近いほど大雨が降るのか：25年分の日本公開観測データによる検証 | 王 英夫</title>
+  <meta name="description" content="2000〜2024年の日本6地点の公開高層・再解析・地上観測データを用い、台風接近時の水蒸気先行増加、雨量ピーク時刻のずれ、中心距離と降水量のばらつきを検証した記録。">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-title" href="../index.html">王 英夫</a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="../index.html#about">自己紹介</a>
+        <a href="../index.html#research">研究</a>
+        <a href="../index.html#writing">ノート</a>
+        <a href="../index.html#contact">連絡先</a>
+        <span class="lang-switch" aria-label="言語切替">
+          <a href="../../posts/typhoon-distance-wind-rain.html" lang="en">EN</a> / <a href="../../zh/posts/typhoon-distance-wind-rain.html" lang="zh-CN">中文</a> / <span class="lang-current" aria-current="page">日本語</span>
+        </span>
+      </nav>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; ホームへ戻る</a>
+
+      <article>
+        <h1>台風は近いほど大雨が降るのか：25年分の日本公開観測データによる検証</h1>
+        <p class="article-date">2026-12-18</p>
+
+        <p>
+          台風の進路予報図を見ると、中心が近づくほど風雨が強まり、最接近時刻の付近で降水も最大になると想定されがちです。この経験的な見方を確かめるため、2000年から2024年までの25シーズンについて、日本の沿岸・離島6地点（石垣島、那覇、鹿児島、福岡、八丈島、仙台）の公開観測データを解析しました。
+        </p>
+
+        <p>
+          気象庁ベストトラック、NOAA IGRA v2 ラジオゾンデ、ERA5 時間別再解析を時刻で突き合わせ、同一地点の前後48時間以内に別のより近い台風が存在した36事例を除外しました。得られた独立接近事例は1,000 km以内で <strong>1,075事例</strong>、うち300 km以内の近接通過は <strong>423事例</strong> です。以下の数値と図は、すべてこの同一の独立事例集に基づいています。
+        </p>
+
+        <h2 id="moisture">1. 風雨に先行する上空の水蒸気増加</h2>
+
+        <p>
+          地上の風速や時間雨量だけを見ると、台風の影響は中心が近づいてから急に強まるように見えます。一方、ラジオゾンデが観測した鉛直積算水蒸気量（可降水量、PW）では、変化ははるかに早い段階から始まっています。
+        </p>
+
+        <p>
+          真夏と晩秋の季節差を除くため、各地点の月別中央値を差し引いた可降水量偏差を算出し、<code>423</code> 事例の近接通過（<code>&le; 300 km</code>）を最接近時刻 <code>0 h</code> で揃えて合成しました。
+        </p>
+
+        <figure class="diagram-fig">
+          <div class="diagram-frame">
+            <img src="../../assets/fig1_moisture_leads_wind_rain.png" alt="423事例の独立近接通過における可降水量偏差・時間雨量・10 m風速の合成変化" loading="lazy">
+          </div>
+          <figcaption>図1：2000&ndash;2024年の日本6地点における423事例の独立近接通過（&le; 300 km）の合成図。（a）最接近時刻を 0 h とした時間変化。橙の実線と丸印は IGRA v2 可降水量偏差の中央値と四分位範囲、青の破線は ERA5 平均1時間雨量を示す。（b）接近時の中心距離に対する可降水量偏差（橙の実線と丸印）と地上10 m風速の中央値（青の破線と四角印）。</figcaption>
+        </figure>
+
+        <p>
+          図1aでは、この時間差が明瞭に表れています。最接近72時間前の可降水量偏差はほぼ月別平年並み（<code>&minus;0.2 mm</code>）です。36時間前になっても平均雨量は <code>0.37 mm/h</code> と低いままですが、可降水量偏差はすでに <code>+5.4 mm</code> まで上昇しています。24時間前には <code>+7.4 mm</code> に達し、<code>0 h</code> ピーク（<code>+11.4 mm</code>）の約3分の2に達します。この時点で平均雨量は <code>0.60 mm/h</code>、風速の中央値は <code>7.2 m/s</code> にとどまります。
+        </p>
+
+        <p>
+          事例ごとに立ち上がり時刻を集計しても結果は一致します。可降水量偏差が <code>+8 mm</code> を超える中央値は <strong>最接近36時間前</strong> で、台風中心はまだ <strong>637 km</strong> 離れています。これに対し、まとまった雨（<code>&ge; 2 mm/h</code>）は <strong>19.5時間前</strong>（<strong>418 km</strong>）、強い風（<code>&ge; 10.8 m/s</code>）は <strong>20時間前</strong>（<strong>421 km</strong>）まで現れません。
+        </p>
+
+        <p>
+          図1bの距離軸でも同じ傾向が見られます。台風が <strong>500&ndash;700 km</strong> 先にある段階で、上空の可降水量は平年より <strong><code>+5.3</code> から <code>+6.6 mm</code></strong> 多くなっています。同じ距離帯での平均雨量は <code>0.36&ndash;0.41 mm/h</code>、風速の中央値は <code>6.5&ndash;7.0 m/s</code> です。風速が <code>10.8 m/s</code> を超え、降水が強まるのは中心が300 km以内に入ってからです。
+        </p>
+
+        <p>
+          定常ラジオゾンデは12時間間隔の観測であるため、事例ごとの時間差には分解能の制約があります。それでもペア比較では <code>61.6%</code> の事例で可降水量が雨より先に立ち上がりました（Wilcoxon <em>p</em> = 1.8 &times; 10<sup>&minus;9</sup>）。ERA5 の1時間ごとの地上比湿偏差（<code>+1.5 g/kg</code> が3時間以上継続）で12時間間隔を除くと、水蒸気は雨より中央値で <strong>14時間</strong> 早く（<code>68.0%</code>）、強風より <strong>12時間</strong> 早く（<code>62.3%</code>）立ち上がります。
+        </p>
+
+        <p>
+          この先行関係は、台風循環の空間スケールの違いによるものです。暴風や強い降水には、眼の壁雲やらせん状雨帯に伴う急な気圧傾度と強い上昇流が必要であり、影響範囲は主に数百キロ以内に限られます。一方、台風外縁の広い南寄り・東寄りの風はずっと遠方まで及ぶため、中心が600&ndash;700 km離れている段階から熱帯の暖湿気が陸地上空へ運び込まれます。
+        </p>
+
+        <h2 id="timing">2. 最接近時刻からずれる雨量ピーク</h2>
+
+        <p>
+          台風が300 km以内に入っても、気圧・風速・降水の極値は同時には現れません。423事例のうち最大1時間雨量が <code>2 mm/h</code> 以上となった <strong>373事例</strong> について、最低海面気圧、最大10 m風速、最大1時間雨量の出現時刻を最接近時刻 <code>0 h</code> との差で比較しました。
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>気象要素</th>
+                <th>ピーク時刻中央値（対 0 h）</th>
+                <th>&plusmn;3 h 以内</th>
+                <th>&plusmn;3 h を外れる</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>最低海面気圧</td><td>0.0 h</td><td><strong>81.0%</strong></td><td>19.0%</td></tr>
+              <tr><td>最大 10 m 風速</td><td>0.0 h</td><td>57.9%</td><td>42.1%</td></tr>
+              <tr><td>最大 1 時間雨量</td><td><strong>&minus;1.0 h</strong></td><td>44.0%</td><td><strong>56.0%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          海面気圧は中心位置との対応がもっとも高く、<code>81.0%</code> が最接近の前後3時間以内に最低値を記録し、中央値は <code>0.0 h</code> です。最大風速も <code>0 h</code> 付近に集まります。
+        </p>
+
+        <p>
+          これに対し、最大1時間雨量の出現時刻は大きくばらつきます。<strong>56.0%</strong> の事例で、もっとも強い1時間雨が最接近から <strong>3時間以上</strong> 離れて観測されました。<strong>36.2%</strong> は <strong>6時間以上</strong> 離れています。さらに、ずれは前後対称ではありません。<strong>58.7%</strong> では中心到達より前に雨のピークを迎えており、中央値は <strong><code>&minus;1.0 h</code></strong>、四分位範囲は <code>&minus;5.0 h</code> から <code>+3.0 h</code> にわたります。
+        </p>
+
+        <figure class="diagram-fig">
+          <div class="diagram-frame">
+            <img src="../../assets/fig2_peak_rain_lead_lag.png" alt="進路の左右別の平均時間雨量変化（左）と最大時間雨量・最低気圧の出現時刻分布（右）" loading="lazy">
+          </div>
+          <figcaption>図2：（a）423事例を進路の左側（西側、濃青の実線と丸印、n = 215）と右側（東側、水色の破線と白抜き四角印、n = 208）に分けた平均1時間雨量。橙の丸印は左側の &minus;1 h における先行ピークを示す。（b）373事例の最大1時間雨量（棒グラフ：&plusmn;3 h 外は橙の塗りつぶし 56.0%、&plusmn;3 h 内は青の斜線 44.0%）と最低海面気圧（濃青の折れ線：&plusmn;3 h 内 81.0%）の出現時刻分布。</figcaption>
+        </figure>
+
+        <p>
+          台風の進行方向に対して観測点が<strong>左側</strong>にあるか<strong>右側</strong>にあるかで分けると、左右非対称な特徴がより明確になります（図2a）。日本付近を北上・北東進する場合、右側は東側、左側は西側にほぼ対応します。
+        </p>
+
+        <p>
+          風速は危険半円の力学と一致します。進行速度と回転風が足し合わさる右側では最大風速の中央値が <strong><code>17.4 m/s</code></strong> に達し、左側の <strong><code>13.2 m/s</code></strong> を大きく上回ります（Mann-Whitney <em>p</em> = 1.6 &times; 10<sup>&minus;6</sup>）。
+        </p>
+
+        <p>
+          一方、降水の時間推移は左右で逆の傾向を示します。進路の左側（西側）では雨が早く強まり、通過後は速やかに弱まります。左側の <code>67.7%</code> は最接近前にピークを迎え、中央値は <strong><code>&minus;2.0 h</code></strong> です。合成雨量は <code>&minus;1 h</code> で <code>4.49 mm/h</code> に達した後、中心通過後に背面から乾いた北〜北西風が流入するため、<code>+3 h</code> には <code>1.62 mm/h</code> まで急減します。進路の右側（東側）ではピーク中央値がちょうど <strong><code>0.0 h</code></strong> で、最接近前にピークとなる割合は <code>49.2%</code> に下がります（左右の時刻差は <em>p</em> = 0.0054）。通過後の <code>+1</code>〜<code>+5 h</code> も暖湿な南寄りの風が吹き込み続けるため減衰が遅く、<code>+3 h</code> でも <code>2.61 mm/h</code> が残ります。
+        </p>
+
+        <p>
+          24時間総雨量も左側の中央値（<code>65.7 mm</code>）が右側（<code>52.7 mm</code>）をわずかに上回りました（<em>p</em> = 0.047）が、差の大きさは時間ずれほど顕著ではありません。日本付近へ北上する台風では、中心の前方左側に中緯度の前線や寒気が重なりやすく、早い段階で広い雨域が形成されます。このため右側では強風と通過後の降水の長引きが目立ち、左側では最接近の数時間前に強い雨を迎える傾向があります。
+        </p>
+
+        <h2 id="counterexamples">3. 中心距離と降水量のばらつき・反例</h2>
+
+        <p>
+          対象を1,000 km以内の全 <strong>1,075事例</strong> に広げると、中心距離と24時間最大雨量の間には負の相関があります（Spearman &rho; = &minus;0.71）。平均的には、近い台風ほど雨量が多くなります。
+        </p>
+
+        <p>
+          ただし、個々の事例は大きくばらつきます。線形回帰で見ると、<strong>最接近距離だけで説明できる24時間雨量の分散は 32.7%</strong>（<em>R</em><sup>2</sup> = 0.33）にとどまり、最大風速も <em>R</em><sup>2</sup> = 0.30 です。残り約3分の2は距離以外の要因に左右されます。
+        </p>
+
+        <p>
+          全1,075事例の散布図（図3a）では、遠距離側と近距離側の双方に中央値曲線から大きく外れる事例が存在します。格子幅約31 kmの ERA5 では局地的な強雨が平滑化されるため、前後5日間に別の台風干渉がない代表事例を選び、気象庁の公式地上雨量計データで照合しました（図3b）。
+        </p>
+
+        <figure class="diagram-fig">
+          <div class="diagram-frame">
+            <img src="../../assets/fig3_correlation_failure_atlas.png" alt="1,075事例の独立接近における最接近距離と24時間雨量の散布図（左）と気象庁地上雨量計で確認した代表反例（右）" loading="lazy">
+          </div>
+          <figcaption>図3：（a）2000&ndash;2024年の6地点における1,075事例の最接近距離と ERA5 最大24時間雨量。濃灰の実線は100 kmごとの中央値、橙の塗りつぶし丸印は遠方大雨（&gt; 500 km かつ &ge; 50 mm、11事例）、青枠ひし形は近接小雨（&le; 100 km かつ &le; 25 mm、11事例）を示す。（b）気象庁地上雨量計で確認した遠方大雨4事例（橙の塗りつぶし棒）と近接小雨4事例（青の斜線棒）。左右の図で色と意味を統一している。</figcaption>
+        </figure>
+
+        <h3>遠方大雨（500 km超）</h3>
+
+        <p>
+          中心が500 kmより遠かった425事例のうち、<strong>11事例（2.6%）</strong> は ERA5 で24時間雨量50 mm以上を記録しました。これらに共通するのは上空の豊富な水蒸気です。独立事例集のラジオゾンデ可降水量の中央値は <strong><code>54.8 mm</code></strong> で、同じく500 km以遠で雨の少なかった事例（<code>&lt; 10 mm</code>、中央値 <strong><code>46.8 mm</code></strong>）を大きく上回ります。
+        </p>
+
+        <p>
+          別の台風の干渉がない4事例について、気象庁の地上雨量計でも大雨を確認できます。2019年台風5号（ダナス）は東シナ海を北上して朝鮮半島へ向かい、鹿児島との最接近距離は <strong>531 km</strong>、最大風速は <code>12.3 m/s</code> にとどまりましたが、外縁からの湿潤流（可降水量 <code>60.3 mm</code>）により24時間雨量 <strong><code>131.5 mm</code></strong>（最大1時間 <strong><code>22.5 mm/h</code></strong>）を記録しました。同様に、2009年台風9号（アータウ）では仙台から <strong>541 km</strong> 離れて <strong><code>95.5 mm</code></strong>（最大1時間 <code>20.5 mm/h</code>）、2013年台風27号（フランシスコ）では福岡から <strong>590 km</strong> で <strong><code>70.5 mm</code></strong> が観測されました。2004年台風2号（ニーダ）でも、鹿児島から <strong>618 km</strong> 離れて最大風速が <code>5.3 m/s</code> に過ぎなかったにもかかわらず、24時間雨量は <strong><code>67.5 mm</code></strong> に達しました。
+        </p>
+
+        <p>
+          こうした遠方大雨は、台風外縁からの暖湿気輸送が停滞前線や沿岸地形による上昇流と組み合わさって生じます。中心が500 km以上離れていても、前線帯や風上斜面へ水蒸気が供給され続けると100 mmを超える大雨になり得ます。
+        </p>
+
+        <h3>近接小雨（100 km以内）</h3>
+
+        <p>
+          一方、100 km以内に接近した145事例では24時間雨量の中央値が <code>82.8 mm</code> に達するものの、<strong>11事例（7.6%、約13回に1回）</strong> は ERA5 で24時間25 mm以下にとどまりました。
+        </p>
+
+        <p>
+          気象庁の地上雨量計でも、干渉のない4事例で近接小雨が確認されます。2002年台風8号（ナクリー）は那覇から <strong>88 km</strong> を通過し、最大風速 <code>14.1 m/s</code>、上空の可降水量 <strong><code>67.8 mm</code></strong>（ダナス時の鹿児島より高湿）を記録したものの、那覇の24時間雨量は <strong><code>2.5 mm</code></strong>（最大1時間 <code>0.5 mm/h</code>）にとどまりました。2018年台風15号（リーピ）は九州上陸後に深い対流構造が急速に弱まり、福岡から <strong>17 km</strong> を通過し可降水量も <code>59.2 mm</code> あったにもかかわらず、実測雨量は <strong><code>3.5 mm</code></strong>（最大風速 <code>6.0 m/s</code>）でした。このほか、2000年台風6号（ボラヴェン）の那覇（<strong>98 km</strong>）では <strong><code>5.0 mm</code></strong>、2003年台風10号（アータウ）の仙台（<strong>80 km</strong>）では <strong><code>14.5 mm</code></strong> でした。
+        </p>
+
+        <p>
+          ナクリーとダナスを比較すると、那覇は88 kmの近距離で可降水量 <code>67.8 mm</code> がありながら <code>2.5 mm</code> の降水にとどまったのに対し、鹿児島は531 km離れて可降水量 <code>60.3 mm</code> で <code>131.5 mm</code> の大雨となりました。降水量を決めるのは中心距離だけではなく、水蒸気量だけでもありません。十分な水蒸気は必要条件に過ぎず、実際に強い降水を生むには持続的な上昇流が必要です。鉛直シアによる対流の非対称化、速い移動速度、山地の風下での下降流が働けば、湿った大気でも降水は抑えられます。逆に前線や地形による持ち上げが伴えば、遠方の台風でも大雨になります。
+        </p>
+
+        <h2 id="takeaway">4. まとめ</h2>
+
+        <p>
+          2000年から2024年の日本6地点の公開データからは、台風接近時の水蒸気・風速・降水の応答が時間的にも空間的にも一致しないことが示されました。上空の可降水量は、中心が500&ndash;700 km離れて地上の風雨がまだ弱い段階から、1日以上先行して増加します。
+        </p>
+
+        <p>
+          中心が300 km以内に入ると、最大1時間雨量の半数以上が最接近時刻の前後3時間から外れ、進路の左右で時間特性が分かれます。右側では強風と通過後の降水の長引きが目立ち、左側では最接近の数時間前に雨のピークを迎える傾向があります。また、中心距離だけで説明できる24時間雨量の分散は約3分の1にとどまります。台風による降水リスクを評価する際は、中心距離に加え、水蒸気量、進路に対する位置関係、周辺の前線や地形による上昇流の条件を併せて確認する必要があります。
+        </p>
+
+        <h2>データと解析手法</h2>
+
+        <p>
+          対象は2000&ndash;2024年の日本の公開高層・地上観測6地点（石垣島 <code>47918</code>、那覇 <code>47936</code>、鹿児島 <code>47827</code>、福岡 <code>47807</code>、八丈島 <code>47678</code>、仙台 <code>47590</code>）です。進路・ラジオゾンデ・ERA5 は UTC に統一し、気象庁地上雨量計の確認では最接近前後の JST 72時間窓から移動最大24時間雨量を算出しました。
+        </p>
+
+        <p>
+          気象庁 RSMC 東京ベストトラックから熱帯暴風（grade 3&ndash;5）以上に発達した命名台風を抽出し、1時間ごとに線形補間して各地点の最接近時刻と最接近距離を求めました。最接近時点で熱帯低気圧の段階にある事例に限り、同一地点の前後 <code>&plusmn;48 h</code> 以内に別のより近い台風がある36事例を除外した独立事例集（<code>N = 1,075</code>、うち300 km以内 <code>423</code> 事例）を全節で統一使用しました。
+        </p>
+
+        <p>
+          立ち上がりおよびピーク探索窓は次のように設定しました。ラジオゾンデ可降水量偏差（<code>&ge; +8 mm</code>）の立ち上がりは最接近前 <code>[&minus;72 h, 0 h]</code>、ERA5 地上比湿（<code>&ge; +1.5 g/kg</code> が3時間以上継続）・雨量（<code>&ge; 2 mm/h</code>）・強風（<code>&ge; 10.8 m/s</code>）の立ち上がりは <code>[&minus;72 h, +12 h]</code> で探索しました。最低気圧・最大風速・最大1時間雨量のピーク時刻は <code>[&minus;36 h, +36 h]</code>、事例最大24時間雨量は終了時刻が <code>[&minus;12 h, +36 h]</code> に収まる移動24時間合計の最大値を用いました。
+        </p>
+
+        <p>
+          25年連続の時間別解析に用いた ERA5 は約31 km格子の再解析であり、単一雨量計の局地ピークより平滑化される傾向があります。そのため第3節の代表反例はすべて気象庁の公式地上雨量計で照合し、前後5日間に他の台風干渉がないことも確認しました。
+        </p>
+
+        <h2>参考文献</h2>
+        <ul class="ref-list">
+          <li>Japan Meteorological Agency (JMA), RSMC Tokyo&ndash;Typhoon Center. <em>Best Track Data (1951&ndash;present)</em>. <a href="https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/trackarchives.html" target="_blank" rel="noopener noreferrer">https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/trackarchives.html</a></li>
+          <li>Durre, I., Yin, X., Vose, R. S., Applequist, S., &amp; Arnfield, J. (2018). Enhancing the Data Coverage in the Integrated Global Radiosonde Archive. <em>Journal of Atmospheric and Oceanic Technology</em>, 35(9), 1753&ndash;1770. <a href="https://doi.org/10.1175/JTECH-D-17-0223.1" target="_blank" rel="noopener noreferrer">https://doi.org/10.1175/JTECH-D-17-0223.1</a></li>
+          <li>Hersbach, H., et al. (2020). The ERA5 global reanalysis. <em>Quarterly Journal of the Royal Meteorological Society</em>, 146(730), 1999&ndash;2049. <a href="https://doi.org/10.1002/qj.3803" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/qj.3803</a></li>
+          <li>Japan Meteorological Agency (JMA). <em>Historical Weather Data Archive (Hourly Station Observations)</em>. <a href="https://www.data.jma.go.jp/stats/etrn/" target="_blank" rel="noopener noreferrer">https://www.data.jma.go.jp/stats/etrn/</a></li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      &copy; 2026 王 英夫（京都大学）
+    </footer>
+  </div>
+</body>
+</html>
