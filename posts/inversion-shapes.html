@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Temperature vs. Moisture Inversions: Why Their Vertical Shapes Affect Passive Sensors Differently | Yingfu Wang</title>
-  <meta name="description" content="Why temperature inversions and moisture inversions behave differently in the lower atmosphere, and why K-band microwave radiometers can measure total water vapor while missing a thin moisture jump.">
+  <title>Temperature and Moisture Inversions: How Vertical Structure Affects Passive Remote Sensing | Yingfu Wang</title>
+  <meta name="description" content="A comparison of lower-atmosphere temperature and moisture inversions, using a seven-channel K-band clear-sky forward-model test to quantify why zenith microwave radiometers constrain total water vapour yet miss thin moisture jumps.">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -26,45 +26,37 @@
       <a class="back-link" href="../index.html">&larr; Back to home</a>
 
       <article>
-        <h1>Temperature vs. Moisture Inversions: Why Their Vertical Shapes Affect Passive Sensors Differently</h1>
+        <h1>Temperature and Moisture Inversions: How Vertical Structure Affects Passive Remote Sensing</h1>
         <p class="article-date">2026-12-15</p>
 
         <p>
-          In atmospheric sounding, temperature inversions and moisture inversions are often grouped together. Both show up as sharp bends in a vertical profile, and both occur in the lowest few kilometers of the atmosphere where weather models and remote sensors have the hardest time.
+          Temperature inversions and moisture inversions are frequently discussed together in atmospheric sounding. Both appear as sharp bends in a vertical profile within the lowest few kilometers, where numerical models and passive remote sensors struggle most.
         </p>
 
         <p>
-          Once you look at their physics and at how passive radiometers measure them, though, they behave very differently.
+          Their governing physics and radiative signatures, however, differ fundamentally.
         </p>
 
-        <h2>1. A stability lid versus an advected wet layer</h2>
+        <h2>1. Static Stability Versus Advected Moisture</h2>
         <p>
-          A <strong>temperature inversion</strong> actively suppresses vertical motion. Warm air sitting above cooler air creates strong static stability, which damps turbulence and limits mixing. Because air resists overturning across that boundary, a temperature inversion can stay thin and sharp&mdash;whether it forms near the ground overnight or caps the top of the boundary layer.
-        </p>
-
-        <p>
-          A <strong>moisture inversion</strong> cannot stabilize the air on its own. Water vapor is slightly lighter than dry air, so a moist layer aloft does not block convection by buoyancy. Instead, moisture inversions usually appear when horizontal winds carry humid air over a drier layer, or when wind shear stacks two different air masses. Without a strong thermal barrier holding it in place, the edges mix more easily, and the moisture peak is bounded by colder saturation limits above.
+          A <strong>temperature inversion</strong> directly suppresses vertical motion. Warm air overlying cooler air creates strong static stability, which damps turbulence and restricts vertical mixing. Because overturning is inhibited across that interface, a temperature inversion can stay thin and sharp, whether formed near the ground overnight or capping the boundary layer.
         </p>
 
         <p>
-          Because of this, the two structures rarely share the same geometry. Temperature inversions tend to be thin stability boundaries; moisture inversions are often thicker, lifted layers shaped by wind transport.
-        </p>
-
-        <h2>2. Why K-band microwaves miss the shape of a thin moisture layer</h2>
-        <p>
-          To see how sensitive a ground-based microwave radiometer is to moisture shape, I ran a simple clear-sky forward-model test using the Rosenkranz (1998) absorption model for seven standard K-band water-vapor channels (<code>22.24</code> to <code>31.40 GHz</code>, zenith view).
+          A <strong>moisture inversion</strong> cannot stabilize the column on its own. Water vapour is slightly lighter than dry air, so an elevated moist layer provides no buoyant barrier against convection. Moisture inversions typically form when horizontal flow advects humid air over a drier layer, or when wind shear stacks distinct air masses. Without strong thermal stratification holding the interface intact, turbulent mixing smooths its edges while colder temperatures aloft cap saturation.
         </p>
 
         <p>
-          I added the exact same amount of water vapor&mdash;<code>0.50 mm</code> of integrated water vapor&mdash;centered at <code>1.0 km</code> altitude, using two extreme vertical profiles:
+          As a result, the two structures rarely share the same geometry. Temperature inversions tend to remain thin stability boundaries; moisture inversions are more often broader elevated layers shaped by horizontal transport.
         </p>
-        <ul>
-          <li><strong>Sharp spike:</strong> a <code>100 m</code> layer with a <code>+5.0 g/m&sup3;</code> jump in absolute humidity.</li>
-          <li><strong>Broad layer:</strong> a <code>1000 m</code> layer with a <code>+0.5 g/m&sup3;</code> increase.</li>
-        </ul>
+
+        <h2>2. Why K-Band Microwaves Miss Thin Moisture Structure</h2>
+        <p>
+          Sensitivity to vertical moisture shape can be tested with a clear-sky forward model. Here, the Rosenkranz (1998) absorption model is evaluated across seven standard K-band water-vapour channels (<code>22.24</code> to <code>31.40 GHz</code>, zenith view).
+        </p>
 
         <p>
-          Both add the same total water mass, yet the seven K-band channels produce nearly identical brightness-temperature changes:
+          An identical water-vapour mass (<code>0.50 mm</code> integrated water vapour) was added around <code>1.0 km</code> altitude under two extreme profiles. The first is a <code>100 m</code> spike with a <code>+5.0 g/m&sup3;</code> jump in absolute humidity; the second is a <code>1000 m</code> layer with a <code>+0.5 g/m&sup3;</code> increase. Although both add the same column water mass, the seven K-band channels yield nearly identical brightness-temperature changes:
         </p>
 
         <div class="table-wrap">
@@ -90,25 +82,32 @@
         </div>
 
         <p>
-          The largest difference between a <code>100 m</code> spike and a <code>1000 m</code> smear is <code>0.00038 K</code> at <code>22.24 GHz</code>. A typical ground-based microwave radiometer has random noise around <code>0.10 K</code>&mdash;roughly 260 times larger than that difference&mdash;and calibration uncertainty near <code>0.50 K</code> (over 1,300 times larger). Even a thin, barely visible low cloud (<code>20 g/m&sup2;</code> liquid water path) adds about <code>6.0 K</code> at <code>22.24 GHz</code> and <code>11.9 K</code> at <code>31.40 GHz</code>, easily overwhelming the <code>~0.3 K</code> moisture perturbation itself.
+          The maximum difference between the <code>100 m</code> spike and the <code>1000 m</code> layer is <code>0.00038 K</code> at <code>22.24 GHz</code>. Typical ground-based microwave radiometers carry random noise near <code>0.10 K</code> (roughly 260 times larger) and calibration uncertainty near <code>0.50 K</code> (over 1,300 times larger). Even a thin low cloud (<code>20 g/m&sup2;</code> liquid water path) adds about <code>6.0 K</code> at <code>22.24 GHz</code> and <code>11.9 K</code> at <code>31.40 GHz</code>. That cloud signal alone exceeds the <code>~0.3 K</code> moisture perturbation by more than an order of magnitude.
         </p>
 
         <p>
-          Near <code>22.235 GHz</code>, water-vapor absorption is optically thin and all seven vertical weighting functions decay smoothly with height from near the surface. As a result, a zenith K-band radiometer constrains total column water vapor well, but cannot separate a thin moisture spike from a broad hump of the same mass.
+          Near <code>22.235 GHz</code>, water-vapour absorption is optically thin and all seven vertical weighting functions decay smoothly upward from the surface. A zenith K-band radiometer therefore constrains total column water vapour well, while remaining insensitive to how the same water mass is distributed across a thin jump versus a broad layer.
         </p>
 
-        <h2>3. Why temperature inversions affect sensors differently</h2>
+        <h2>3. How Temperature Inversions Affect Passive Sensors</h2>
         <p>
-          While a moisture inversion mainly redistributes the absorber, a temperature inversion directly changes the thermal emission source and the temperature contrast between layers.
+          A moisture inversion mainly redistributes an optically thin absorber. A temperature inversion directly alters both the thermal emission source and the temperature contrast between atmospheric layers.
         </p>
-        <ul>
-          <li><strong>Ground-based V-band microwaves (<code>51&ndash;58 GHz</code>):</strong> Oxygen concentration is nearly constant, so multi-angle elevation scans can resolve shallow, surface-based temperature inversions reasonably well. Above roughly <code>1&ndash;2 km</code>, however, vertical resolution drops quickly and elevated inversions are still smoothed out (L&ouml;hnert &amp; Maier, 2012).</li>
-          <li><strong>Hyperspectral infrared sounders:</strong> Infrared water-vapor channels depend on the temperature difference between the moist layer and the background (such as the surface). When a temperature inversion weakens or flips that contrast, infrared retrievals lose sensitivity to low-level structure&mdash;a well-documented issue in polar and boundary-layer studies with spaceborne infrared sounders (Devasthale et al., 2011; Boylan et al., 2015).</li>
-          <li><strong>Multi-sensor combinations:</strong> Because ground-based K-band microwaves are less sensitive to low-level thermal contrast while infrared spectrometers and active lidars add finer vertical detail, combining sensors consistently outperforms any single passive band in the boundary layer (Blumberg et al., 2015; Turner &amp; L&ouml;hnert, 2021).</li>
-        </ul>
 
         <p>
-          In my own work checking boundary-layer retrievals against radiosondes, keeping these two mechanisms apart saves a lot of guesswork. When a zenith K-band retrieval smooths out a thin moisture jump, that is usually a radiative-transfer limit rather than a bug in the retrieval code&mdash;and multi-station quantitative checks of these limits are part of my ongoing doctoral work.
+          In ground-based V-band microwave radiometry (<code>51&ndash;58 GHz</code>), oxygen concentration stays nearly constant. Multi-angle elevation scans can therefore resolve shallow, surface-based temperature inversions reasonably well. Above roughly <code>1&ndash;2 km</code>, vertical resolution drops sharply and elevated inversions are still smoothed out (L&ouml;hnert &amp; Maier, 2012).
+        </p>
+
+        <p>
+          Hyperspectral infrared water-vapour channels rely on the thermal contrast between a moist layer and its background, such as the surface. When a temperature inversion weakens or reverses that contrast, infrared retrievals lose sensitivity to low-level structure. This limitation is documented in polar and boundary-layer evaluations of spaceborne infrared sounders (Devasthale et al., 2011; Boylan et al., 2015).
+        </p>
+
+        <p>
+          Combining complementary sensors mitigates these single-band limits. Ground-based K-band microwaves are largely unaffected by low-level thermal-contrast reversal, whereas infrared spectrometers and active water-vapour lidars provide finer vertical resolution. Multi-sensor retrievals therefore outperform any single passive band in the boundary layer (Blumberg et al., 2015; Turner &amp; L&ouml;hnert, 2021).
+        </p>
+
+        <p>
+          When boundary-layer retrievals are evaluated against radiosondes, separating these two mechanisms helps attribute errors correctly. Smoothing of a thin moisture jump in zenith K-band retrievals typically stems from radiative-transfer information limits; tuning retrieval code alone cannot recover vertical structure absent from the observations. Multi-station quantitative evaluations of these limits form part of ongoing doctoral work.
         </p>
 
         <h2>References</h2>

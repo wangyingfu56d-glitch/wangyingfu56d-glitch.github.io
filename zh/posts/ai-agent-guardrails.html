@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>给写代码助手加上改动范围和防泄露检查 | 王英夫</title>
-  <meta name="description" content="我用两个 Python 小脚本控制 AI 助手的代码改动范围，并在提交和分享前拦住密钥或本地路径。">
+  <title>AI 辅助编码中的改动范围与防泄露检查 | 王英夫</title>
+  <meta name="description" content="介绍两个仅依赖 Python 标准库与 Git 的命令行脚本，分别用于在提交或分享代码前限制单次修改规模、拦截密钥与本地路径泄露。">
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -26,77 +26,77 @@
       <a class="back-link" href="../index.html">&larr; 返回主页</a>
 
       <article>
-        <h1>给写代码助手加上改动范围和防泄露检查</h1>
+        <h1>AI 辅助编码中的改动范围与防泄露检查</h1>
         <p class="article-date">2026-12-12</p>
 
         <p>
-          我写数据处理脚本和小工具时经常用 AI 写代码助手。它们确实省了很多时间，但如果让它们在一个共用文件夹里连着干太久，就容易出两个烦人的毛病：有时候会一下子改太多文件，有时候则会不小心把本地文件夹路径或 API 密钥混进提交记录里。
+          在编写数据处理脚本与轻量工具时，AI 编码助手能明显提高效率。但在共享目录中连续运行较长时间后，容易出现两类问题：单次修改波及过多文件，或本地目录路径、API 密钥意外混入提交记录。
         </p>
 
         <p>
-          把规矩写进提示词里只能管一会儿，因为聊得一长，模型还是很容易忘掉。所以我干脆不再靠自己记住，也不想每次硬着头皮看一大堆改动，而是写了两个小小的 Python 脚本，每次提交或分享代码之前都在终端里先跑一遍。
+          将约束写入提示词在短会话中有效，对话拉长后模型仍可能遗漏规则；单纯依赖人工通读大段差异也容易疏忽。将这两项规则写成独立的 Python 脚本，可在提交或对外分享前通过终端自动检查。
         </p>
 
         <figure class="diagram-fig">
           <div class="diagram-frame">
             <img src="../../assets/guardrails-flow.svg" alt="流程简图：Edit 到 Diff Guard（最多 3 个文件、300 行），再到 Secret Gate（--staged 或 --outbound），最后 Safe Share">
           </div>
-          <figcaption>从改代码到分享之前的两道终端检查：先控住改动体量，再扫一遍敏感信息与本地路径。</figcaption>
+          <figcaption>编辑与分享之间的两道终端检查：先核对改动范围，再扫描敏感信息与本地路径。</figcaption>
         </figure>
 
-        <h2>1. 把每次改动控制在小范围内</h2>
+        <h2>1. 限制单次代码改动范围</h2>
         <p>
-          改动太大真的很难检查，所以我尽量把每一步都控制在 3 个代码文件、300 行改动以内。一旦超过这个数，我就先把它拆成几小步再继续。
+          大块补丁既难复核也容易漏看副作用。将单步修改控制在 3 个代码文件、300 行改动以内，可保持变更粒度可控；一旦超出阈值，则先拆分为更小的步骤再继续。
         </p>
 
         <p>
-          不过直接跑 <code>git diff --stat</code> 会把整个文件夹里的东西混在一起，连别的终端正在改的文件或者新创建的未跟踪文件也算不准。所以我用 <code>agent_diff_guard.py</code>，这样就能只检查手头这个任务涉及的文件：
+          直接运行 <code>git diff --stat</code> 会混入同一工作区内的其他改动，包括其他终端的并行修改，且无法计入新建的未跟踪文件。使用 <code>agent_diff_guard.py</code> 可仅针对当前任务涉及的文件进行统计：
         </p>
 
         <pre><code>python scripts/agent_diff_guard.py --files a.py test_a.py --handoff</code></pre>
 
         <p>
-          它可以检查还没提交的改动（<code>worktree</code>）、已暂存的文件（<code>staged</code>），或者两次提交之间的差异（<code>range</code>），只要我在 <code>--files</code> 里写上新建的未跟踪文件，它也会一并统计。一旦改动超过了 <code>--max-files</code>（默认 3）或者 <code>--max-lines</code>（默认 300），它就会打出一条 <code>BLAST_RADIUS_WARNING</code> 提醒。默认情况下它还是会正常退出（返回 0）好让我看完摘要，但只要加上 <code>--strict</code>，它就会直接返回 1 把这一步拦下来。
+          该脚本支持未提交改动（<code>worktree</code>）、暂存区文件（<code>staged</code>）及两次提交间的差异（<code>range</code>），并在 <code>--files</code> 中一并统计新建的未跟踪文件。当改动超过 <code>--max-files</code>（默认 3）或 <code>--max-lines</code>（默认 300）时，终端输出 <code>BLAST_RADIUS_WARNING</code>。默认退出码为 0，便于先查看完整摘要；加上 <code>--strict</code> 后退出码变为 1，直接中止当前步骤。
         </p>
 
         <p>
-          如果加上 <code>--handoff</code>，它还会顺带把 <code>git diff -U0</code> 里的具体改动行号范围（比如 <code>-10,2 -&gt; +10,5</code>）列出来，并提醒我是不是有人动了 <code>.gitignore</code> 或 <code>.git/hooks/*</code> 这类受保护的文件。
+          附带 <code>--handoff</code> 参数时，脚本还会从 <code>git diff -U0</code> 中提取精确改动行号（如 <code>-10,2 -&gt; +10,5</code>），并在 <code>.gitignore</code> 或 <code>.git/hooks/*</code> 等受保护文件被修改时发出警告。
         </p>
 
-        <h2>2. 查一下有没有漏出密钥或本地路径</h2>
+        <h2>2. 扫描泄露密钥与本地路径</h2>
         <p>
-          第二个脚本叫 <code>secret_redaction_guard.py</code>，专门用来找有没有不小心漏出来的敏感信息，而且扫描的时候绝不会把密钥原文直接印到屏幕上。它默认会检查 11 种常见规则，包括常用的 API 密钥（OpenAI、Anthropic、Hugging Face、GitHub、Google、Slack、AWS）、私钥文件头、<code>Bearer</code> 令牌、直接写在代码里的环境变量赋值，以及硬编码的密码或密钥字面量。
+          第二个脚本 <code>secret_redaction_guard.py</code> 用于排查意外泄露的敏感内容，且运行过程中不会在终端打印任何密钥原文。脚本内置 11 条基础规则，涵盖常见 API 密钥（OpenAI、Anthropic、Hugging Face、GitHub、Google、Slack、AWS）、私钥文件头、<code>Bearer</code> 令牌、环境文件中的明文赋值，以及硬编码密码或密钥字面量。
         </p>
 
         <p>
-          看情况是本地提交还是准备往外分享，我一般按下面两种方式来跑：
+          对应本地提交与对外分享两种场景，常用运行方式如下：
         </p>
 
-        <pre><code># 提交 Git 之前先扫一下暂存区文件
+        <pre><code># 提交前扫描 Git 暂存区文件
 python scripts/secret_redaction_guard.py --staged
 
-# 对外分享脚本或笔记之前跑一次更严格的检查
+# 对外分享脚本或笔记前启用更严格检查
 python scripts/secret_redaction_guard.py --path ./scripts --outbound</code></pre>
 
         <p>
-          跑 <code>--staged</code> 的时候，它会直接用 <code>git show :file</code> 读出真正已经放进暂存区的内容，拦住所有 <code>.env</code> 文件，同时核对 <code>.gitignore</code>、git 钩子和检查脚本自己有没有被删掉或改弱。跑 <code>--path</code> 的时候，它会把代码、配置和 Markdown 文件顺着扫一遍，跳过数据目录、二进制文件和大于 2 MB 的大文件；如果只想点名查几个特定文件，用 <code>--files</code> 传进去就行。
+          <code>--staged</code> 模式通过 <code>git show :file</code> 读取实际暂存内容，拦截所有 <code>.env</code> 文件，同时校验 <code>.gitignore</code>、git 钩子及检查脚本自身未被删除或削弱。<code>--path</code> 模式遍历代码、配置与 Markdown 文件，自动跳过数据目录、二进制文件及大于 2 MB 的文件；若仅需检查特定文件，可通过 <code>--files</code> 指定。
         </p>
 
         <p>
-          如果加上 <code>--outbound</code>，就会多开两条专门管对外公开的规则，把本地用户目录路径和私人邮箱也一起揪出来。
+          附加 <code>--outbound</code> 参数后，脚本额外启用 2 条面向公开分享的规则，用于拦截本地用户目录路径与个人邮箱地址。
         </p>
 
         <p>
-          为了少报误判，脚本会自动跳过 32/40/64 位的十六进制哈希（比如 MD5、SHA-256）、常见的占位符、<code>os.environ</code> 取值写法，以及标了 <code># secret-lint: allow</code> 的那一行。真抓到问题时，它只输出文件名、行号、规则编号和打码后的预览（或者像 <code>[LOCAL_USER_PATH]</code> 这样的标记），然后返回退出码 1。
+          为控制误报，脚本会自动跳过 32、40、64 位十六进制哈希（如 MD5、SHA-256）、常见占位符、<code>os.environ</code> 读取写法及带有 <code># secret-lint: allow</code> 标记的行。检出真实问题时，输出仅包含文件名、行号、规则编号及打码预览（或 <code>[LOCAL_USER_PATH]</code> 等标签），随后以退出码 1 结束。
         </p>
 
-        <h2>为什么我宁愿把规矩写在脚本里，而不是提示词里</h2>
+        <h2>3. 命令行脚本检查的优势</h2>
         <p>
-          这两个脚本都只用到了 Python 标准库和 Git，不用额外装任何东西。把这些规矩从提示词里挪到普通的命令行检查里，跑起来就踏实多了，因为每次往外发之前，我都能拿到一个干脆的通过或不通过结果。
+          两个脚本均只依赖 Python 标准库与 Git，无需额外安装第三方包。把约束从对话提示词迁移至命令行检查后，每次提交或外发前都能得到明确的通过或失败判定，不再依赖上下文记忆。
         </p>
 
         <p>
-          这两个小脚本目前暂未单独公开仓库，后续整理后再放链接。
+          上述两个脚本尚未单独建库公开，整理完成后再补充仓库链接。
         </p>
       </article>
     </main>

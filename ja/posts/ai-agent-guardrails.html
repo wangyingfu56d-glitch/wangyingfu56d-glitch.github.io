@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>コーディングAI向けの差分制限と秘密情報チェック | 王 英夫</title>
-  <meta name="description" content="AIコーディングアシスタントの変更範囲を小さく保ち、コミットや共有の前に秘密情報やローカルパスの漏れを防ぐ2つのPythonスクリプト。">
+  <title>AI支援コーディングにおける差分制限と機密漏洩チェック | 王 英夫</title>
+  <meta name="description" content="Python標準ライブラリとGitのみで動作する2つのコマンドラインスクリプトにより、コミットや外部共有の前に変更規模を制限し、秘密情報やローカルパスの漏洩を防ぐ仕組み。">
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -26,77 +26,77 @@
       <a class="back-link" href="../index.html">&larr; ホームへ戻る</a>
 
       <article>
-        <h1>コーディングAI向けの差分制限と秘密情報チェック</h1>
+        <h1>AI支援コーディングにおける差分制限と機密漏洩チェック</h1>
         <p class="article-date">2026-12-12</p>
 
         <p>
-          データ処理のスクリプトや小さなツールを書くとき、私はAIコーディングアシスタントをよく使います。作業はかなり速くなりますが、共有フォルダでしばらく動かし続けると厄介なことが2つ起きがちです。一度にファイルを編集しすぎたり、ローカルパスやAPIキーがコミットに紛れ込んだりすることがあります。
+          データ処理スクリプトや小規模ツールの作成において、AIコーディングアシスタントは作業時間を大きく短縮します。一方、共有ディレクトリ上で長時間動作させると、意図より多くのファイルを一度に変更する、あるいはローカルパスやAPIキーがコミットへ混入するといった問題が生じやすくなります。
         </p>
 
         <p>
-          プロンプトにルールを書いておくのも最初は効きますが、会話が長くなるとモデルはどうしても忘れてしまいます。そこで自分の記憶や目視チェックに頼るのをやめて、コミットや共有の前にターミナルで回せる小さなPythonスクリプトを2つ作りました。
+          プロンプトに制約を記すだけでは会話が長くなるにつれ見落とされやすく、大きな差分を目視で確認する運用も抜け漏れが残ります。これらの検証を2つのPythonスクリプトに分離し、コミットや外部共有の前にターミナルで自動実行する構成を採っています。
         </p>
 
         <figure class="diagram-fig">
           <div class="diagram-frame">
             <img src="../../assets/guardrails-flow.svg" alt="処理フロー図：Edit から Diff Guard（3ファイル・300行以内）、Secret Gate（--staged / --outbound）を経て Safe Share へ">
           </div>
-          <figcaption>編集から公開・コミットまでの2段階チェック：まず変更規模を測り、次に秘密情報とローカルパスを検査する。</figcaption>
+          <figcaption>編集からコミット・外部共有までの2段階チェック：変更規模の確認に続き、秘密情報とローカルパスを検査する。</figcaption>
         </figure>
 
-        <h2>1. 1回の変更を小さく保つ</h2>
+        <h2>1. 1回の変更規模を制限する</h2>
         <p>
-          変更が大きすぎると確認がとても大変なので、1ステップにつきコードファイル3つ・変更300行以内を目安にしています。もしそれより大きくなったら、先に作業を小さく分けます。
+          大きなパッチは精査に時間がかかり、意図しない変更を見落としやすくなります。1ステップの上限をコードファイル3件・変更300行以内と定め、これを超える場合は作業を分割してから進めます。
         </p>
 
         <p>
-          ただ、普通の <code>git diff --stat</code> を実行すると別ターミナルの作業や未追跡ファイルが混ざってしまいます。そこで今やっているタスクのファイルだけを測れるように <code>agent_diff_guard.py</code> を使っています。
+          通常の <code>git diff --stat</code> では別ターミナルの変更や無関係なディレクトリが混在し、未追跡の新規ファイルも集計されません。<code>agent_diff_guard.py</code> を用いることで、対象タスクのファイルのみに絞って変更量を計測できます。
         </p>
 
         <pre><code>python scripts/agent_diff_guard.py --files a.py test_a.py --handoff</code></pre>
 
         <p>
-          未コミットの変更（<code>worktree</code>）、ステージ済み（<code>staged</code>）、2つのコミット間（<code>range</code>）のどれにも対応していて、<code>--files</code> に書けば未追跡の新規ファイルも数えてくれます。変更が <code>--max-files</code>（既定3）や <code>--max-lines</code>（既定300）を超えると <code>BLAST_RADIUS_WARNING</code> を出します。普段はサマリーを読めるように終了コード0のままですが、<code>--strict</code> を付ければ終了コード1で止めることもできます。
+          未コミットの変更（<code>worktree</code>）、ステージ済み（<code>staged</code>）、2つのコミット間（<code>range</code>）に対応し、<code>--files</code> に指定した未追跡ファイルも集計対象に含まれます。<code>--max-files</code>（既定3）または <code>--max-lines</code>（既定300）を超過すると <code>BLAST_RADIUS_WARNING</code> を出力します。既定ではサマリー確認のため終了コード0を返しますが、<code>--strict</code> を指定すると終了コード1で処理を停止します。
         </p>
 
         <p>
-          また <code>--handoff</code> を付けると、<code>git diff -U0</code> から正確な変更行範囲（<code>-10,2 -&gt; +10,5</code> のような形）を抜き出して表示し、<code>.gitignore</code> や <code>.git/hooks/*</code> のような保護ファイルに触れた場合にも警告を出してくれます。
+          <code>--handoff</code> を併用すると、<code>git diff -U0</code> から変更行範囲（<code>-10,2 -&gt; +10,5</code> の形式）を抽出し、<code>.gitignore</code> や <code>.git/hooks/*</code> などの保護ファイルに変更が及んだ場合にも警告を出します。
         </p>
 
-        <h2>2. APIキーやローカルパスの漏れをチェックする</h2>
+        <h2>2. 秘密情報とローカルパスの漏洩検査</h2>
         <p>
-          2つ目のスクリプト <code>secret_redaction_guard.py</code> は、秘密情報の中身を画面に出すことなくうっかり漏れを探してくれます。初期状態で11種類のパターンを持っていて、主なAPIキー（OpenAI、Anthropic、Hugging Face、GitHub、Google、Slack、AWS）や秘密鍵のヘッダ、<code>Bearer</code> トークン、環境変数への平文代入、直書きされたパスワードなどをチェックします。
+          2つ目の <code>secret_redaction_guard.py</code> は、秘密情報の原文を画面に表示することなく漏洩を検出します。標準で11種類の規則を備え、主要なAPIキー（OpenAI、Anthropic、Hugging Face、GitHub、Google、Slack、AWS）と秘密鍵ヘッダに加え、<code>Bearer</code> トークン、環境設定ファイルへの平文代入、直書きされたパスワードや鍵リテラルを検査します。
         </p>
 
         <p>
-          ローカル保存か外部共有かに合わせて、普段は次のどちらかで実行しています。
+          ローカルでのコミットと外部共有の用途に応じ、次の2通りで実行します。
         </p>
 
         <pre><code># git commit の前にステージ済みファイルをスキャンする
 python scripts/secret_redaction_guard.py --staged
 
-# スクリプトやメモを外に出す前に厳しいチェックをかける
+# スクリプトやメモを外部共有する前に厳格チェックを実行する
 python scripts/secret_redaction_guard.py --path ./scripts --outbound</code></pre>
 
         <p>
-          <code>--staged</code> を実行すると、Gitにステージされた実際の中身（<code>git show :file</code>）を読み込み、<code>.env</code> ファイルをブロックし、さらに <code>.gitignore</code> や git hooks、チェック用スクリプト自体が削除されたり緩められたりしていないかも確認します。<code>--path</code> ではデータフォルダやバイナリ、2 MB超のファイルを飛ばしながらコード・設定・Markdownファイルを順番に見てくれます。特定のファイルだけを調べたいときは <code>--files</code> で渡せます。
+          <code>--staged</code> では <code>git show :file</code> により実際にステージされた内容を読み込み、<code>.env</code> ファイルを遮断するとともに、<code>.gitignore</code>・git hooks・検査スクリプト本体が削除または弱体化されていないかを確認します。<code>--path</code> ではデータディレクトリ、バイナリ、2 MB超のファイルを除外しつつコード・設定・Markdownファイルを走査します。対象を絞る場合は <code>--files</code> で個別指定できます。
         </p>
 
         <p>
-          さらに <code>--outbound</code> を付けると公開向けの2つのルールが有効になり、ローカルのホームディレクトリパスや個人用メールアドレスも一緒に引っかけてくれます。
+          さらに <code>--outbound</code> を指定すると外部公開向けの2規則が有効になり、ローカルのホームディレクトリパスや個人用メールアドレスも検出対象に加わります。
         </p>
 
         <p>
-          誤検知を減らすために、32・40・64文字の16進ハッシュ（MD5やSHA-256など）、プレースホルダー文字列、<code>os.environ</code> での参照、そして <code># secret-lint: allow</code> が付いた行はスキップします。実際に問題を見つけたときは、ファイル名・行番号・ルールID・マスク済みプレビュー（または <code>[LOCAL_USER_PATH]</code> のようなタグ）だけを出して、終了コード1で止まります。
+          誤検知を抑えるため、32・40・64文字の16進ハッシュ（MD5やSHA-256など）、プレースホルダー文字列、<code>os.environ</code> 参照、<code># secret-lint: allow</code> を付記した行は除外されます。検出時はファイル名・行番号・ルールID・マスク済みプレビュー（または <code>[LOCAL_USER_PATH]</code> 等のタグ）のみを表示し、終了コード1で終了します。
         </p>
 
-        <h2>プロンプトではなくスクリプトにルールを置く理由</h2>
+        <h2>3. スクリプトによる検査の利点</h2>
         <p>
-          どちらのスクリプトもPythonの標準ライブラリとGitだけで動くので、追加でインストールするものは何もありません。プロンプトの約束事を普通のターミナルチェックに移しておくと、外に出す前に毎回はっきりしたOKかNGかの結果が返ってくるので安心です。
+          両スクリプトともPython標準ライブラリとGitのみで動作するため、追加パッケージの導入は不要です。制約をプロンプトからコマンドライン検査へ移すことで、外部出力の前に毎回一貫した合否判定を得られます。
         </p>
 
         <p>
-          これら2つの小さなスクリプトは現在まだ単独の公開リポジトリには置いていません。整理でき次第、ここにリンクを載せる予定です。
+          これら2つのスクリプトは単独の公開リポジトリにはまだ置いていません。整理が完了次第、リンクを追記する予定です。
         </p>
       </article>
     </main>

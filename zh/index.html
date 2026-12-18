@@ -9,45 +9,37 @@
 </head>
 <body>
   <div class="page">
-    <header class="site-header">
-      <a class="site-title" href="index.html">王英夫</a>
+    <header class="site-header site-header--home">
       <nav class="site-nav" aria-label="主导航">
-        <a href="#about">关于</a>
         <a href="#research">研究</a>
+        <span class="nav-sep" aria-hidden="true">&middot;</span>
         <a href="#writing">笔记</a>
-        <a href="#contact">联系</a>
         <span class="lang-switch" aria-label="语言切换">
           <a href="../index.html" lang="en">EN</a> / <span class="lang-current" aria-current="page">中文</span> / <a href="../ja/index.html" lang="ja">日本語</a>
         </span>
       </nav>
     </header>
 
-    <main>
-      <section id="about">
+    <main class="home-main">
+      <section class="home-hero">
         <h1>王英夫</h1>
         <p class="affiliation">
-          京都大学理学研究科地球惑星科学专业博士生，目前在京都大学防灾研究所（DPRI）开展研究。
-        </p>
-        <p>
-          我主要研究近地面的低层大气，日常结合遥感数据和探空气球观测结果，与数值预报模型进行对比评估。
-        </p>
-        <p>
-          除了气象数据之外，平时我也会写点小脚本来整理代码，顺便在这里记几篇简短的小笔记。
+          <span class="affil-primary">京都大学理学研究科 地球惑星科学专业 博士生</span>
+          <span class="affil-sub">京都大学防灾研究所（DPRI）</span>
         </p>
         <p class="plain-links">
-          <a href="mailto:wang.yingfu@dpac.dpri.kyoto-u.ac.jp">邮箱</a> /
-          <a href="https://github.com/wangyingfu56d-glitch" target="_blank" rel="noopener noreferrer">GitHub</a> /
-          <a href="https://www.linkedin.com/in/yingfu-wang-2493393b5/" target="_blank" rel="noopener noreferrer">LinkedIn</a> /
-          <a href="https://orcid.org/0009-0003-3016-2131" target="_blank" rel="noopener noreferrer">ORCID</a>
+          <a href="mailto:wang.yingfu@dpac.dpri.kyoto-u.ac.jp">邮箱</a><span class="link-sep" aria-hidden="true">&middot;</span><a href="https://github.com/wangyingfu56d-glitch" target="_blank" rel="noopener noreferrer">GitHub</a><span class="link-sep" aria-hidden="true">&middot;</span><a href="https://www.linkedin.com/in/yingfu-wang-2493393b5/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span class="link-sep" aria-hidden="true">&middot;</span><a href="https://orcid.org/0009-0003-3016-2131" target="_blank" rel="noopener noreferrer">ORCID</a>
+        </p>
+        <p class="bio">
+          主要研究低层大气观测与结构特征，结合地基遥感与探空气球实测数据，对数值天气预报模型进行对比评估。
         </p>
       </section>
 
       <section id="research">
         <h2>研究内容</h2>
-        <ul>
-          <li><strong>低层大气观测：</strong>结合地面传感器和探空气球观测数据，分析近地面的温度、水汽与风场变化特征。</li>
-          <li><strong>预报模型评估：</strong>将实测数据与预报模型输出进行对比分析，检验模型的模拟表现并诊断细尺度偏差。</li>
-          <li><strong>轻量辅助脚本：</strong>用简单的命令行小工具控制代码改动范围，并在使用 AI 助手时防止密钥或本地路径泄露。</li>
+        <ul class="research-list">
+          <li><strong>低层大气观测：</strong>结合地基遥感与探空气球实测数据，分析近地面的温度、水汽与风场结构。</li>
+          <li><strong>预报模型评估：</strong>对比实测资料与数值预报输出，检验模拟表现并诊断边界层偏差来源。</li>
         </ul>
       </section>
 
@@ -56,45 +48,38 @@
         <ul class="post-list">
           <li>
             <span class="post-date">2026-12-18</span>
-            <a href="posts/typhoon-distance-wind-rain.html">台风越近，风雨就越大吗？25 年日本 6 站公开观测分析</a>
-            <p class="post-summary">基于 2000–2024 年日本 6 站公开探空、再分析与地面实测记录，统计台风接近过程中整层水汽、风速与降水的时序差异及距离-雨量离散特征。</p>
+            <div class="post-body">
+              <a class="post-title" href="posts/typhoon-distance-wind-rain.html">台风越近，风雨就越大吗？25 年日本 6 站公开观测分析</a>
+              <p class="post-summary">基于 2000–2024 年日本 6 站公开探空、再分析与地面实测记录，统计台风接近过程中整层水汽、风速与降水的时序差异及距离-雨量离散特征。</p>
+            </div>
           </li>
           <li>
             <span class="post-date">2026-12-15</span>
-            <a href="posts/climx-climate-extremes.html">ClimX 气候极端指数实验笔记：什么有效，什么翻车</a>
-            <p class="post-summary">在 ClimX 比赛里，简单物理模型稳住了跨情景测试（公榜 0.10229），另外记下三个没跑通的方案。</p>
+            <div class="post-body">
+              <a class="post-title" href="posts/climx-climate-extremes.html">ClimX 气候极端指数跨情景测试：有效约束与失败方案记录</a>
+              <p class="post-summary">记录 ClimX 气候极端指数任务（SSP2-4.5 公榜 0.10229）的跨情景验证结果：对比 IPCC AR6 物理约束、分指标建模与三种无泄露测试未通过的方案。</p>
+            </div>
           </li>
           <li>
             <span class="post-date">2026-12-15</span>
-            <a href="posts/inversion-shapes.html">逆温与逆湿：为什么它们的垂直形状对被动遥感影响不同</a>
-            <p class="post-summary">逆温和逆湿在低层大气里的成因完全不同，K 波段地基微波辐射计能测准总水汽量，却很难分辨薄逆湿的垂直形状。</p>
+            <div class="post-body">
+              <a class="post-title" href="posts/inversion-shapes.html">逆温与逆湿的垂直形态差异及其对被动遥感的影响</a>
+              <p class="post-summary">比较低层大气中逆温与逆湿的形成机制与形态差异，并通过 7 通道 K 波段晴空正演量化说明地基微波辐射计为何能测准总水汽量却难以分辨薄逆湿形态。</p>
+            </div>
           </li>
           <li>
             <span class="post-date">2026-12-12</span>
-            <a href="posts/ai-agent-guardrails.html">给写代码助手加上改动范围和防泄露检查</a>
-            <p class="post-summary">我在提交或分享代码前会跑的两个 Python 小脚本，让 AI 助手不要一下子改太多文件，也不把本地路径漏出去。</p>
-          </li>
-          <li>
-            <span class="post-date">即将更新</span>
-            <span>探空气球（无线电探空仪）到底在测什么</span>
-            <p class="post-summary">用平实的话聊聊气球一路往天上飞的时候，是怎么把温度、湿度、气压和风测下来的。</p>
+            <div class="post-body">
+              <a class="post-title" href="posts/ai-agent-guardrails.html">AI 辅助编码中的改动范围与防泄露检查</a>
+              <p class="post-summary">介绍两个仅依赖 Python 标准库与 Git 的命令行脚本，分别用于在提交或分享代码前限制单次修改规模、拦截密钥与本地路径泄露。</p>
+            </div>
           </li>
         </ul>
-      </section>
-
-      <section id="contact">
-        <h2>联系</h2>
-        <p>
-          邮箱：<a href="mailto:wang.yingfu@dpac.dpri.kyoto-u.ac.jp">wang.yingfu@dpac.dpri.kyoto-u.ac.jp</a><br>
-          GitHub：<a href="https://github.com/wangyingfu56d-glitch" target="_blank" rel="noopener noreferrer">github.com/wangyingfu56d-glitch</a><br>
-          LinkedIn：<a href="https://www.linkedin.com/in/yingfu-wang-2493393b5/" target="_blank" rel="noopener noreferrer">linkedin.com/in/yingfu-wang-2493393b5</a><br>
-          ORCID：<a href="https://orcid.org/0009-0003-3016-2131" target="_blank" rel="noopener noreferrer">0009-0003-3016-2131</a>
-        </p>
       </section>
     </main>
 
     <footer class="site-footer">
-      &copy; 2026 王英夫，京都大学
+      Last updated 2026-12
     </footer>
   </div>
 </body>

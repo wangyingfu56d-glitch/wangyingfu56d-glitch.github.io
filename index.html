@@ -9,45 +9,37 @@
 </head>
 <body>
   <div class="page">
-    <header class="site-header">
-      <a class="site-title" href="index.html">Yingfu Wang</a>
+    <header class="site-header site-header--home">
       <nav class="site-nav" aria-label="Primary">
-        <a href="#about">About</a>
         <a href="#research">Research</a>
+        <span class="nav-sep" aria-hidden="true">&middot;</span>
         <a href="#writing">Notes</a>
-        <a href="#contact">Contact</a>
         <span class="lang-switch" aria-label="Language">
           <span class="lang-current" aria-current="page">EN</span> / <a href="zh/index.html" lang="zh-CN">中文</a> / <a href="ja/index.html" lang="ja">日本語</a>
         </span>
       </nav>
     </header>
 
-    <main>
-      <section id="about">
+    <main class="home-main">
+      <section class="home-hero">
         <h1>Yingfu Wang</h1>
         <p class="affiliation">
-          Ph.D. student, Division of Earth and Planetary Sciences, Graduate School of Science; based at DPRI, Kyoto University.
-        </p>
-        <p>
-          My research focuses on the lower atmosphere, combining ground-based remote sensing data and radiosonde measurements to evaluate weather forecast models.
-        </p>
-        <p>
-          Alongside atmospheric data analysis, I write small command-line scripts to keep research code tidy and share short notes on them here.
+          <span class="affil-primary">Ph.D. student, Division of Earth and Planetary Sciences</span>
+          <span class="affil-sub">Graduate School of Science &amp; DPRI, Kyoto University</span>
         </p>
         <p class="plain-links">
-          <a href="mailto:wang.yingfu@dpac.dpri.kyoto-u.ac.jp">Email</a> /
-          <a href="https://github.com/wangyingfu56d-glitch" target="_blank" rel="noopener noreferrer">GitHub</a> /
-          <a href="https://www.linkedin.com/in/yingfu-wang-2493393b5/" target="_blank" rel="noopener noreferrer">LinkedIn</a> /
-          <a href="https://orcid.org/0009-0003-3016-2131" target="_blank" rel="noopener noreferrer">ORCID</a>
+          <a href="mailto:wang.yingfu@dpac.dpri.kyoto-u.ac.jp">Email</a><span class="link-sep" aria-hidden="true">&middot;</span><a href="https://github.com/wangyingfu56d-glitch" target="_blank" rel="noopener noreferrer">GitHub</a><span class="link-sep" aria-hidden="true">&middot;</span><a href="https://www.linkedin.com/in/yingfu-wang-2493393b5/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span class="link-sep" aria-hidden="true">&middot;</span><a href="https://orcid.org/0009-0003-3016-2131" target="_blank" rel="noopener noreferrer">ORCID</a>
+        </p>
+        <p class="bio">
+          I study the lower atmosphere using ground-based remote sensing and radiosonde observations, and compare them against numerical weather prediction models.
         </p>
       </section>
 
       <section id="research">
         <h2>Research</h2>
-        <ul>
-          <li><strong>Lower-atmosphere observation:</strong> Analyzing ground-based remote sensing and radiosonde measurements to examine near-surface heat, moisture, and wind structure.</li>
-          <li><strong>Model evaluation:</strong> Comparing forecast model outputs against observations to diagnose systematic biases and unresolved boundary-layer processes.</li>
-          <li><strong>Research tooling:</strong> Maintaining lightweight command-line checks to bound code changes and prevent credential or local-path leaks when working with AI assistants.</li>
+        <ul class="research-list">
+          <li><strong>Lower-atmosphere observation:</strong> Analyzing ground-based remote sensing and radiosonde measurements to examine near-surface temperature, moisture, and wind structure.</li>
+          <li><strong>Model evaluation:</strong> Comparing numerical weather forecast outputs against observations to diagnose systematic biases and unresolved boundary-layer processes.</li>
         </ul>
       </section>
 
@@ -56,45 +48,38 @@
         <ul class="post-list">
           <li>
             <span class="post-date">2026-12-18</span>
-            <a href="posts/typhoon-distance-wind-rain.html">Does a Closer Typhoon Mean Heavier Rain? Evidence from 25 Years of Japanese Records</a>
-            <p class="post-summary">An analysis of 25 Japanese typhoon seasons (2000–2024) examining column water vapour lead times, peak rainfall timing offsets, and the scatter between storm distance and 24-hour rainfall.</p>
+            <div class="post-body">
+              <a class="post-title" href="posts/typhoon-distance-wind-rain.html">Does a Closer Typhoon Mean Heavier Rain? Evidence from 25 Years of Japanese Records</a>
+              <p class="post-summary">An analysis of 25 Japanese typhoon seasons (2000–2024) examining column water vapour lead times, peak rainfall timing offsets, and the scatter between storm distance and 24-hour rainfall.</p>
+            </div>
           </li>
           <li>
             <span class="post-date">2026-12-15</span>
-            <a href="posts/climx-climate-extremes.html">What Worked and Failed in ClimX</a>
-            <p class="post-summary">Simple physics generalized across climate scenarios (0.10229 LB), while heavy spatial and neural models failed.</p>
+            <div class="post-body">
+              <a class="post-title" href="posts/climx-climate-extremes.html">Cross-Scenario Testing in ClimX: Physical Constraints and Failed Approaches</a>
+              <p class="post-summary">Cross-scenario validation notes from the ClimX climate extremes task (0.10229 on SSP2-4.5), comparing IPCC AR6 physical constraints and split-index modeling against three approaches that failed leak-free tests.</p>
+            </div>
           </li>
           <li>
             <span class="post-date">2026-12-15</span>
-            <a href="posts/inversion-shapes.html">Temperature vs. Moisture Inversions: Why Their Vertical Shapes Affect Passive Sensors Differently</a>
-            <p class="post-summary">Why temperature and moisture inversions have different lower-atmosphere geometry, and why K-band microwaves measure total water vapor while missing a thin moisture jump.</p>
+            <div class="post-body">
+              <a class="post-title" href="posts/inversion-shapes.html">Temperature and Moisture Inversions: How Vertical Structure Affects Passive Remote Sensing</a>
+              <p class="post-summary">A comparison of lower-atmosphere temperature and moisture inversions, using a seven-channel K-band clear-sky forward-model test to quantify why zenith microwave radiometers constrain total water vapour yet miss thin moisture jumps.</p>
+            </div>
           </li>
           <li>
             <span class="post-date">2026-12-12</span>
-            <a href="posts/ai-agent-guardrails.html">Simple Diff and Secret Checks for Coding Assistants</a>
-            <p class="post-summary">Two small Python scripts I run before I commit or share code, so an AI helper does not edit too much or leak local paths.</p>
-          </li>
-          <li>
-            <span class="post-date">Upcoming</span>
-            <span>What Weather Balloons (Radiosondes) Actually Measure</span>
-            <p class="post-summary">A quick, plain-English look at how a balloon flight measures temperature, humidity, pressure, and wind as it climbs.</p>
+            <div class="post-body">
+              <a class="post-title" href="posts/ai-agent-guardrails.html">Diff Scope and Secret-Leak Checks for AI-Assisted Coding</a>
+              <p class="post-summary">Two command-line scripts built on the Python standard library and Git to bound single-step diff size and block leaked credentials or local paths before committing or sharing code.</p>
+            </div>
           </li>
         </ul>
-      </section>
-
-      <section id="contact">
-        <h2>Contact</h2>
-        <p>
-          Email: <a href="mailto:wang.yingfu@dpac.dpri.kyoto-u.ac.jp">wang.yingfu@dpac.dpri.kyoto-u.ac.jp</a><br>
-          GitHub: <a href="https://github.com/wangyingfu56d-glitch" target="_blank" rel="noopener noreferrer">github.com/wangyingfu56d-glitch</a><br>
-          LinkedIn: <a href="https://www.linkedin.com/in/yingfu-wang-2493393b5/" target="_blank" rel="noopener noreferrer">linkedin.com/in/yingfu-wang-2493393b5</a><br>
-          ORCID: <a href="https://orcid.org/0009-0003-3016-2131" target="_blank" rel="noopener noreferrer">0009-0003-3016-2131</a>
-        </p>
       </section>
     </main>
 
     <footer class="site-footer">
-      &copy; 2026 Yingfu Wang, Kyoto University
+      Last updated 2026-12
     </footer>
   </div>
 </body>

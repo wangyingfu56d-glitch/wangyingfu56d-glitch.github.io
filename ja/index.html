@@ -9,45 +9,37 @@
 </head>
 <body>
   <div class="page">
-    <header class="site-header">
-      <a class="site-title" href="index.html">王 英夫</a>
+    <header class="site-header site-header--home">
       <nav class="site-nav" aria-label="メインナビゲーション">
-        <a href="#about">自己紹介</a>
         <a href="#research">研究</a>
+        <span class="nav-sep" aria-hidden="true">&middot;</span>
         <a href="#writing">ノート</a>
-        <a href="#contact">連絡先</a>
         <span class="lang-switch" aria-label="言語切替">
           <a href="../index.html" lang="en">EN</a> / <a href="../zh/index.html" lang="zh-CN">中文</a> / <span class="lang-current" aria-current="page">日本語</span>
         </span>
       </nav>
     </header>
 
-    <main>
-      <section id="about">
+    <main class="home-main">
+      <section class="home-hero">
         <h1>王 英夫（Yingfu Wang）</h1>
         <p class="affiliation">
-          京都大学大学院理学研究科 地球惑星科学専攻 博士後期課程に在籍し、防災研究所（DPRI）にて研究に従事しています。
-        </p>
-        <p>
-          大気下層を対象に、リモートセンシングデータやラジオゾンデによる観測結果を解析し、数値予報モデルとの比較・評価を行っています。
-        </p>
-        <p>
-          気象データの解析のかたわら、研究コードを整理して安全に保つための小さなスクリプトも書いており、そのメモもここに載せています。
+          <span class="affil-primary">京都大学大学院理学研究科 地球惑星科学専攻 博士後期課程</span>
+          <span class="affil-sub">京都大学防災研究所（DPRI）</span>
         </p>
         <p class="plain-links">
-          <a href="mailto:wang.yingfu@dpac.dpri.kyoto-u.ac.jp">メール</a> /
-          <a href="https://github.com/wangyingfu56d-glitch" target="_blank" rel="noopener noreferrer">GitHub</a> /
-          <a href="https://www.linkedin.com/in/yingfu-wang-2493393b5/" target="_blank" rel="noopener noreferrer">LinkedIn</a> /
-          <a href="https://orcid.org/0009-0003-3016-2131" target="_blank" rel="noopener noreferrer">ORCID</a>
+          <a href="mailto:wang.yingfu@dpac.dpri.kyoto-u.ac.jp">メール</a><span class="link-sep" aria-hidden="true">&middot;</span><a href="https://github.com/wangyingfu56d-glitch" target="_blank" rel="noopener noreferrer">GitHub</a><span class="link-sep" aria-hidden="true">&middot;</span><a href="https://www.linkedin.com/in/yingfu-wang-2493393b5/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span class="link-sep" aria-hidden="true">&middot;</span><a href="https://orcid.org/0009-0003-3016-2131" target="_blank" rel="noopener noreferrer">ORCID</a>
+        </p>
+        <p class="bio">
+          大気下層を対象に、地上リモートセンシングおよびラジオゾンデの観測データを解析し、数値予報モデルの比較・評価を行っています。
         </p>
       </section>
 
       <section id="research">
         <h2>研究内容</h2>
-        <ul>
-          <li><strong>大気下層の観測：</strong>地上のリモートセンシング機器やラジオゾンデの観測データを用いて、地表面付近の熱・水蒸気・風の変化を調べています。</li>
-          <li><strong>予報モデルの評価：</strong>実際の観測データと予報モデルの出力を並べて比較し、再現性の良い点や細かなズレが生じる条件を確認しています。</li>
-          <li><strong>小さな作業用スクリプト：</strong>AIアシスタントとコードを書く際に、変更範囲の制限とAPIキー・ローカルパスの漏洩防止を行う軽量なコマンドラインツールを使っています。</li>
+        <ul class="research-list">
+          <li><strong>大気下層の観測：</strong>地上リモートセンシング機器とラジオゾンデの観測データを用い、地表面付近の温度・水蒸気・風の構造を解析しています。</li>
+          <li><strong>予報モデルの評価：</strong>実測データと数値予報モデルの出力を比較し、系統誤差や境界層過程の再現性を検証しています。</li>
         </ul>
       </section>
 
@@ -56,45 +48,38 @@
         <ul class="post-list">
           <li>
             <span class="post-date">2026-12-18</span>
-            <a href="posts/typhoon-distance-wind-rain.html">台風は近いほど大雨が降るのか：25年分の日本公開観測データによる検証</a>
-            <p class="post-summary">2000〜2024年の日本6地点の公開高層・再解析・地上観測データを用い、台風接近時の水蒸気先行増加、雨量ピーク時刻のずれ、中心距離と降水量のばらつきを検証した記録。</p>
+            <div class="post-body">
+              <a class="post-title" href="posts/typhoon-distance-wind-rain.html">台風は近いほど大雨が降るのか：25年分の日本公開観測データによる検証</a>
+              <p class="post-summary">2000〜2024年の日本6地点の公開高層・再解析・地上観測データを用い、台風接近時の水蒸気先行増加、雨量ピーク時刻のずれ、中心距離と降水量のばらつきを検証した記録。</p>
+            </div>
           </li>
           <li>
             <span class="post-date">2026-12-15</span>
-            <a href="posts/climx-climate-extremes.html">ClimX 気候実験メモ：効いた工夫とうまくいかなかった手法</a>
-            <p class="post-summary">ClimX（公開スコア 0.10229）で単純な物理が安定した話と、検証で落ちた3つの案。</p>
+            <div class="post-body">
+              <a class="post-title" href="posts/climx-climate-extremes.html">ClimX 気候極端指数のシナリオ間検証：有効だった物理制約と不採用手法</a>
+              <p class="post-summary">ClimX 気候極端指数課題（SSP2-4.5 公開スコア 0.10229）におけるシナリオ間検証の記録。IPCC AR6 の物理制約と指数別設定の有効性、およびリークなし検証で不採用とした3手法を整理。</p>
+            </div>
           </li>
           <li>
             <span class="post-date">2026-12-15</span>
-            <a href="posts/inversion-shapes.html">気温逆転と湿度逆転：鉛直形状がパッシブ観測に与える影響の違い</a>
-            <p class="post-summary">気温逆転と湿度逆転の物理的な違いと、Kバンド地上マイクロ波放射計が総水蒸気量を測れても薄い湿度逆転の形を見分けられない理由。</p>
+            <div class="post-body">
+              <a class="post-title" href="posts/inversion-shapes.html">気温逆転と湿度逆転の鉛直構造差とパッシブ観測への影響</a>
+              <p class="post-summary">大気下層における気温逆転と湿度逆転の形成機構と鉛直形態の違いを整理し、Kバンド7チャンネルの晴天順計算により地上マイクロ波放射計の感度限界を定量比較。</p>
+            </div>
           </li>
           <li>
             <span class="post-date">2026-12-12</span>
-            <a href="posts/ai-agent-guardrails.html">コーディングAI向けの差分制限と秘密情報チェック</a>
-            <p class="post-summary">コードをコミットしたり共有したりする前に実行する2つのPythonスクリプトです。AIがファイルを変更しすぎたり、ローカルパスを漏らしたりするのを防ぎます。</p>
-          </li>
-          <li>
-            <span class="post-date">予定</span>
-            <span>ラジオゾンデは何を測っているのか</span>
-            <p class="post-summary">ラジオゾンデが上空へ昇っていくあいだに、気温・湿度・気圧・風をどのように観測しているかを平易にまとめる予定です。</p>
+            <div class="post-body">
+              <a class="post-title" href="posts/ai-agent-guardrails.html">AI支援コーディングにおける差分制限と機密漏洩チェック</a>
+              <p class="post-summary">Python標準ライブラリとGitのみで動作する2つのコマンドラインスクリプトにより、コミットや外部共有の前に変更規模を制限し、秘密情報やローカルパスの漏洩を防ぐ仕組み。</p>
+            </div>
           </li>
         </ul>
-      </section>
-
-      <section id="contact">
-        <h2>連絡先</h2>
-        <p>
-          メール：<a href="mailto:wang.yingfu@dpac.dpri.kyoto-u.ac.jp">wang.yingfu@dpac.dpri.kyoto-u.ac.jp</a><br>
-          GitHub：<a href="https://github.com/wangyingfu56d-glitch" target="_blank" rel="noopener noreferrer">github.com/wangyingfu56d-glitch</a><br>
-          LinkedIn：<a href="https://www.linkedin.com/in/yingfu-wang-2493393b5/" target="_blank" rel="noopener noreferrer">linkedin.com/in/yingfu-wang-2493393b5</a><br>
-          ORCID：<a href="https://orcid.org/0009-0003-3016-2131" target="_blank" rel="noopener noreferrer">0009-0003-3016-2131</a>
-        </p>
       </section>
     </main>
 
     <footer class="site-footer">
-      &copy; 2026 王 英夫（京都大学）
+      Last updated 2026-12
     </footer>
   </div>
 </body>
